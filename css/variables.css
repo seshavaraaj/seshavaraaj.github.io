@@ -1,39 +1,87 @@
 /* ========================================
-   CSS Variables - Theme Configuration
+   Design tokens: Sumi-e (Japanese ink brush) theme
+   Two themes: light (washi paper + sumi ink) and dark (night ink + pale ink).
+   The theme is chosen by data-theme on <html>, set by the inline script in <head>
+   and by js/modules/theme.js.
    ======================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
-
 :root {
-    /* Color Variables */
-    --header-color: #FFFFFF;
-    --content-color: #EAE0D9;
-    --button-text-color: #FFFFFF;
-    --section-header-color: #F0EBE3;
-    
-    /* Background Colors */
-    --bg-primary: #6a8a8b;
-    --bg-gradient-1: #d8c4b8;
-    --bg-gradient-2: #7b4c48;
-    
-    /* Glass Effect */
-    --glass-bg: rgba(255, 255, 255, 0.1);
-    --glass-border: rgba(255, 255, 255, 0.2);
-    
+    /* Typography */
+    --font-display: 'Yuji Boku', 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+    --font-body: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, 'Times New Roman', serif;
+    --font-size-base: 1.0625rem;
+    --font-size-sm: 0.9rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: clamp(1.8rem, 3.2vw, 2.4rem);
+    --font-size-hero: clamp(2.6rem, 6.2vw, 4.8rem);
+
     /* Spacing */
+    --spacing-xs: 6px;
     --spacing-sm: 10px;
     --spacing-md: 20px;
-    --spacing-lg: 30px;
-    
-    /* Border Radius */
-    --radius-sm: 8px;
-    --radius-md: 10px;
-    --radius-lg: 15px;
-    
-    /* Typography */
-    --font-primary: 'JetBrains Mono', monospace;
-    --font-size-base: 1rem;
-    --font-size-lg: 1.2rem;
-    --font-size-xl: 2rem;
-    --font-size-xxl: 2.5rem;
+    --spacing-lg: 32px;
+    --spacing-xl: clamp(48px, 8vw, 96px);
+    --page-max: 1180px;
+    --page-pad: clamp(16px, 4vw, 40px);
+
+    /* Brush mask assets. Root-relative on purpose: a relative url() inside a custom
+       property resolves against whichever stylesheet uses it, not this file. */
+    --brush-swash: url('/assets/brush/swash.svg');
+    --brush-blob: url('/assets/brush/blob.svg');
+    --brush-frame: url('/assets/brush/frame.svg');
+    --brush-dot: url('/assets/brush/dot.svg');
+    --brush-vline: url('/assets/brush/vline.svg');
+
+    /* Motion */
+    --ease-brush: cubic-bezier(0.65, 0, 0.25, 1);
+    --theme-fade: 0.4s ease;
+}
+
+/* ---------- Light: washi paper, sumi ink, vermilion seal ---------- */
+:root,
+[data-theme="light"] {
+    color-scheme: light;
+    --paper: #f2ebdd;
+    --paper-deep: #e4d8c1;
+    --surface: rgba(255, 251, 242, 0.62);
+    --ink: #1c1a17;
+    --ink-soft: #4b453c;
+    --ink-muted: #6d6558;
+    --ink-faint: rgba(28, 26, 23, 0.16);
+    --ink-border: rgba(28, 26, 23, 0.72);
+    --accent: #b8322a;
+    --accent-ink: #fff8ee;
+    --overlay: rgba(22, 20, 17, 0.86);
+    --overlay-text: #f4ecdd;
+    --backdrop: rgba(242, 235, 221, 0.78);
+    --mountain-far: rgba(28, 26, 23, 0.07);
+    --mountain-mid: rgba(28, 26, 23, 0.10);
+    --mountain-near: rgba(28, 26, 23, 0.14);
+    --grain-opacity: 0.5;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.36 0 0 0 0 0.27 0 0 0 0.45 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --theme-color: #f2ebdd;
+}
+
+/* ---------- Dark: night ink, pale ink strokes, glowing vermilion ---------- */
+[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #141311;
+    --paper-deep: #0b0a09;
+    --surface: rgba(34, 31, 27, 0.62);
+    --ink: #ece3d1;
+    --ink-soft: #c2b8a5;
+    --ink-muted: #9d937f;
+    --ink-faint: rgba(236, 227, 209, 0.16);
+    --ink-border: rgba(236, 227, 209, 0.55);
+    --accent: #e0573f;
+    --accent-ink: #141311;
+    --overlay: rgba(8, 7, 6, 0.88);
+    --overlay-text: #ece3d1;
+    --backdrop: rgba(11, 10, 9, 0.8);
+    --mountain-far: rgba(236, 227, 209, 0.05);
+    --mountain-mid: rgba(236, 227, 209, 0.075);
+    --mountain-near: rgba(236, 227, 209, 0.11);
+    --grain-opacity: 0.35;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.93 0 0 0 0 0.89 0 0 0 0 0.82 0 0 0 0.3 -0.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --theme-color: #141311;
 }

@@ -1,53 +1,63 @@
 /* ========================================
-   Tabs Component
+   Project category tabs
    ======================================== */
 
 .tabs {
     display: flex;
-    justify-content: center;
-    background: var(--glass-bg);
-    border-radius: 50px;
-    padding: 5px;
-    margin: 0 auto var(--spacing-lg) auto;
-    width: fit-content;
+    flex-wrap: wrap;
+    gap: 4px clamp(12px, 3vw, 32px);
+    margin: 0 0 var(--spacing-lg);
 }
 
 .tab-btn {
-    background-color: transparent;
-    border: none;
-    outline: none;
+    position: relative;
+    padding: 6px 6px 10px;
+    background: none;
+    border: 0;
     cursor: pointer;
-    padding: var(--spacing-sm) var(--spacing-lg);
-    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, border 0.3s ease, transform 0.3s ease;
-    font-size: 16px;
-    color: rgba(255, 255, 255, 0.6);
-    font-family: var(--font-primary);
-    border-radius: 40px;
-    font-weight: bold;
-    will-change: transform;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--ink-muted);
+    transition: color 0.25s ease;
+}
+
+.tab-btn::after {
+    content: "";
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    bottom: 0;
+    height: 11px;
+    background: var(--accent);
+    -webkit-mask: var(--brush-swash) center / 100% 100% no-repeat;
+    mask: var(--brush-swash) center / 100% 100% no-repeat;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.5s var(--ease-brush);
 }
 
 .tab-btn:hover {
-    color: #fff;
+    color: var(--ink-soft);
 }
 
 .tab-btn.active {
-    background-color: rgba(255, 255, 255, 0.2);
-    color: #ffffff;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    border: 1px solid var(--glass-border);
-    transform: scale(1.05);
+    color: var(--ink);
+}
+
+.tab-btn.active::after {
+    clip-path: inset(0 0 0 0);
 }
 
 .tab-content {
-    display: none;
-    padding: var(--spacing-md) 0;
-    -webkit-animation: fadeEffect 1s;
-    animation: fadeEffect 1s;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: clamp(16px, 2.5vw, 28px);
+    animation: inkFadeIn 0.6s ease;
 }
 
-.tab-content[style*="block"] {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: var(--spacing-md);
+.tab-content > p {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--font-size-lg);
+    color: var(--ink-muted);
 }

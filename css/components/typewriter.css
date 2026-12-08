@@ -1,17 +1,12 @@
 /* ========================================
-   Typewriter Effect Component
+   Typewriter role line, with a vermilion brush caret
    ======================================== */
 
 #dynamic-title {
-    font-size: var(--font-size-lg);
-    color: var(--content-color);
-    margin-top: 0;
-    min-height: 1.5em;
-    height: 1.5rem;
     display: inline-block;
-    border-right: 3px solid var(--content-color);
+    min-height: 1.4em;
+    padding-right: 6px;
+    border-right: 3px solid var(--accent);
     white-space: nowrap;
-    overflow: hidden;
-    animation: blink-caret .75s step-end infinite;
-    margin: var(--spacing-sm) 0;
+    animation: blink-caret 0.9s step-end infinite;
 }

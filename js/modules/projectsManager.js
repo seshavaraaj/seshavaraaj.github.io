@@ -62,12 +62,12 @@ export class ProjectsManager {
     }
 
     createProjectElement(project) {
-        const projectDiv = document.createElement('div');
-        projectDiv.className = 'project';
-        projectDiv.dataset.link = project.link || '#';
-        projectDiv.dataset.projectId = project.id || '';
+        const projectEl = document.createElement('article');
+        projectEl.className = 'project';
+        projectEl.dataset.link = project.link || '#';
+        projectEl.dataset.projectId = project.id || '';
         if (project.thumbnail) {
-            projectDiv.dataset.thumbnail = project.thumbnail;
+            projectEl.dataset.thumbnail = project.thumbnail;
         }
 
         const detailsDiv = document.createElement('div');
@@ -79,11 +79,22 @@ export class ProjectsManager {
         const description = document.createElement('p');
         description.textContent = project.description;
 
-        detailsDiv.appendChild(title);
-        detailsDiv.appendChild(description);
-        projectDiv.appendChild(detailsDiv);
+        const cta = document.createElement('span');
+        cta.className = 'project-cta';
+        cta.setAttribute('aria-hidden', 'true');
+        cta.textContent = 'View project →';
 
-        return projectDiv;
+        detailsDiv.append(title, description, cta);
+
+        // Always-visible title strip (touch screens never see the hover overlay)
+        const label = document.createElement('span');
+        label.className = 'project-label';
+        label.setAttribute('aria-hidden', 'true');
+        label.textContent = project.title;
+
+        projectEl.append(detailsDiv, label);
+
+        return projectEl;
     }
 
     buildProjectMap() {

@@ -1,5 +1,8 @@
 import { GalleryManager } from './modules/galleryManager.js';
 import { resolveAssetPath } from './config.js';
+import { injectInkDefs } from './modules/inkDefs.js';
+import { ThemeManager } from './modules/theme.js';
+import { setCurrentYear } from './modules/currentYear.js';
 
 class ProjectDetailsPage {
     constructor() {
@@ -9,9 +12,9 @@ class ProjectDetailsPage {
         this.init();
     }
 
-    init() {
-        this.loadProjectData();
-        
+    async init() {
+        await this.loadProjectData();
+
         if (this.projectData) {
             this.renderProjectDetails();
         } else {
@@ -19,42 +22,42 @@ class ProjectDetailsPage {
         }
     }
 
-    loadProjectData() {
+    async loadProjectData() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const projectId = urlParams.get('id');
+
+        // Use the copy saved by the card click, unless the URL asks for a different project
         const storedData = localStorage.getItem('currentProject');
         if (storedData) {
             try {
-                this.projectData = JSON.parse(storedData);
-                return;
+                const stored = JSON.parse(storedData);
+                if (!projectId || stored.id === projectId) {
+                    this.projectData = stored;
+                    return;
+                }
             } catch (e) {
             }
         }
-
-        const urlParams = new URLSearchParams(window.location.search);
-        const projectId = urlParams.get('id');
         
         if (projectId) {
-            this.loadFromProjectsJson(projectId);
+            this.projectData = await this.loadFromProjectsJson(projectId);
         }
     }
 
     async loadFromProjectsJson(projectId) {
         try {
             const response = await fetch('data/projects.json');
+            if (!response.ok) return null;
             const data = await response.json();
-            
+
             for (const category in data.projects) {
                 const project = data.projects[category].find(p => p.id === projectId);
-                if (project) {
-                    this.projectData = project;
-                    this.renderProjectDetails();
-                    return;
-                }
+                if (project) return project;
             }
-            
-            this.showError();
         } catch (error) {
-            this.showError();
+            /* fall through to the error state */
         }
+        return null;
     }
 
     renderProjectDetails() {
@@ -128,10 +131,15 @@ class ProjectDetailsPage {
     }
 }
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-        new ProjectDetailsPage();
-    });
-} else {
+function start() {
+    injectInkDefs();
+    setCurrentYear();
+    new ThemeManager().initialize();
     new ProjectDetailsPage();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+} else {
+    start();
 }

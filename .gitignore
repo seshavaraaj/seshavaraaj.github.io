@@ -43,3 +43,7 @@ coverage/
 *.swp
 *.swo
 *~
+
+# Claude (local only)
+.claudememory/
+CLAUDE.md

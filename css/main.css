@@ -1,25 +1,24 @@
 /* ========================================
    Main Stylesheet - Portfolio
-   Imports all modular CSS components
-   Updated: 2026-01-08 v2.0 - Gallery system rebuilt
+   Sumi-e (Japanese ink brush) theme, light + dark.
+   Imports all modular CSS components; each component keeps its own media queries.
    ======================================== */
 
-/* Variables & Base */
+/* Tokens & Base */
 @import './variables.css';
 @import './base.css';
 
 /* Components */
 @import './components/animations.css';
 @import './components/scrollbar.css';
-@import './components/glass-panel.css';
+@import './components/ink-panel.css';
 @import './components/button.css';
 @import './components/header.css';
+@import './components/theme-toggle.css';
+@import './components/hero.css';
 @import './components/sections.css';
-@import './components/footer.css';
 @import './components/typewriter.css';
 @import './components/tabs.css';
 @import './components/projects.css';
 @import './components/modal.css';
-
-/* Responsive Design - Must be last to override */
-@import './components/responsive.css';
+@import './components/footer.css';

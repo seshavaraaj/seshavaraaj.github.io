@@ -1,14 +1,17 @@
 /* ========================================
-   Footer Component
+   Footer
    ======================================== */
 
-footer {
-    text-align: center;
-    position: relative;
-    bottom: 0;
-    width: auto;
-    opacity: 0;
-    animation: fadeInUp 0.8s ease forwards 0.8s;
-    margin: var(--spacing-md);
-    padding: 1rem;
+.site-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: var(--spacing-lg) var(--page-pad) var(--spacing-xl);
+    color: var(--ink-muted);
+    font-size: var(--font-size-sm);
+}
+
+.site-footer p {
+    margin: 0;
 }

@@ -10,8 +10,8 @@ export class ProjectCard {
         
         const titleEl = projectElement.querySelector('h3');
         const descEl = projectElement.querySelector('p');
-        this.title = titleEl?.innerText || '';
-        this.description = descEl?.innerText || '';
+        this.title = titleEl?.textContent || '';
+        this.description = descEl?.textContent || '';
         this.link = projectElement.dataset.link || '#';
 
         this.initialize();
@@ -19,7 +19,14 @@ export class ProjectCard {
 
     initialize() {
         this.setupBackgroundImage();
+        this.setupAccessibility();
         this.setupClickHandler();
+    }
+
+    setupAccessibility() {
+        this.element.tabIndex = 0;
+        this.element.setAttribute('role', 'button');
+        this.element.setAttribute('aria-label', `${this.title}: open project details`);
     }
 
     setupBackgroundImage() {
@@ -36,6 +43,13 @@ export class ProjectCard {
         this.element.addEventListener('click', (e) => {
             e.preventDefault();
             this.openProject();
+        });
+
+        this.element.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.openProject();
+            }
         });
     }
 

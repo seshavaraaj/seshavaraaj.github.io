@@ -1,44 +1,28 @@
 /* ========================================
-   Custom Scrollbar Styles
+   Scrollbars: thin ink strokes
    ======================================== */
 
-/* Global Scrollbar */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-faint) transparent;
+}
+
 ::-webkit-scrollbar {
-    width: 12px;
-    height: 12px;
+    width: 10px;
+    height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(5px);
+    background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, rgba(234, 224, 217, 0.3), rgba(234, 224, 217, 0.2));
-    border-radius: 10px;
+    background: var(--ink-faint);
     border: 3px solid transparent;
+    border-radius: 10px;
     background-clip: content-box;
-    transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, rgba(234, 224, 217, 0.5), rgba(234, 224, 217, 0.3));
-    box-shadow: 0 0 6px rgba(234, 224, 217, 0.3);
+    background-color: var(--ink-muted);
 }
-
-::-webkit-scrollbar-thumb:active {
-    background: linear-gradient(180deg, rgba(234, 224, 217, 0.6), rgba(234, 224, 217, 0.4));
-}
-
-::-webkit-scrollbar-corner {
-    background: rgba(255, 255, 255, 0.05);
-}
-
-/* Firefox Scrollbar */
-* {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(234, 224, 217, 0.3) rgba(255, 255, 255, 0.05);
-}
-
-/* Removed modal and gallery-specific scrollbars */
-

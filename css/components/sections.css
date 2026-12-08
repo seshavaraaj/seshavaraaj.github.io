@@ -1,102 +1,157 @@
 /* ========================================
-   Section Component
+   Section headings and Education & Experience timeline
    ======================================== */
-
-section {
-    margin: var(--spacing-md);
-    padding: var(--spacing-md);
-    opacity: 0;
-    animation: fadeInUp 0.8s ease forwards;
-    contain: layout style paint;
-}
-
-section:nth-of-type(1) {
-    animation-delay: 0.2s;
-}
-
-section:nth-of-type(2) {
-    animation-delay: 0.4s;
-}
-
-section:nth-of-type(3) {
-    animation-delay: 0.6s;
-}
-
-section:nth-of-type(4) {
-    animation-delay: 0.8s;
-}
-
-section h2 {
-    color: var(--section-header-color);
-}
 
 .section-title {
-    text-align: center;
-    margin-bottom: var(--spacing-md);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: fit-content;
     font-size: var(--font-size-xl);
-    color: var(--section-header-color);
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: 10px;
 }
 
-#contact p {
-    color: var(--content-color);
-    font-weight: bold;
+/* Small vertical Japanese label beside each heading */
+.title-ja {
+    writing-mode: vertical-rl;
+    font-size: 0.42em;
+    letter-spacing: 0.15em;
+    line-height: 1;
+    color: var(--accent);
+    padding: 2px 0;
+    border-right: 2px solid var(--accent);
+    padding-right: 6px;
 }
 
-/* ========================================
-   Education & Experience Section
-   ======================================== */
+/* Vermilion brush swash painted under the heading when it scrolls into view */
+.section-title::after {
+    content: "";
+    position: absolute;
+    left: -8px;
+    right: -18px;
+    bottom: -4px;
+    height: 16px;
+    z-index: -1;
+    background: var(--accent);
+    opacity: 0.85;
+    -webkit-mask: var(--brush-swash) center / 100% 100% no-repeat;
+    mask: var(--brush-swash) center / 100% 100% no-repeat;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1s var(--ease-brush) 0.35s;
+}
+
+.in-view .section-title::after,
+html:not(.js) .section-title::after {
+    clip-path: inset(0 0 0 0);
+}
+
+/* ---------- Education & Experience ---------- */
 
 .edu-exp-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--spacing-lg);
-    margin-top: var(--spacing-md);
+    gap: var(--spacing-lg) clamp(32px, 5vw, 64px);
 }
 
 .edu-exp-heading {
     font-size: var(--font-size-lg);
-    color: var(--section-header-color);
-    margin-bottom: var(--spacing-sm);
+    color: var(--ink-soft);
+    margin-bottom: var(--spacing-md);
 }
 
+/* Vertical brush line with ink drops: a hand-painted timeline */
 .edu-exp-list {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 30px;
     display: grid;
-    gap: var(--spacing-md);
+    gap: var(--spacing-lg);
+}
+
+.edu-exp-list::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 0;
+    width: 7px;
+    background: var(--ink);
+    opacity: 0.55;
+    -webkit-mask: var(--brush-vline) center / 100% 100% no-repeat;
+    mask: var(--brush-vline) center / 100% 100% no-repeat;
 }
 
 .edu-exp-item {
-    padding: var(--spacing-md);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--glass-border);
-    background: rgba(255, 255, 255, 0.06);
+    position: relative;
+}
+
+.edu-exp-item::before {
+    content: "";
+    position: absolute;
+    left: -32px;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    background: var(--accent);
+    -webkit-mask: var(--brush-dot) center / 100% 100% no-repeat;
+    mask: var(--brush-dot) center / 100% 100% no-repeat;
 }
 
 .edu-exp-meta {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
+    align-items: baseline;
     justify-content: space-between;
-    gap: var(--spacing-sm);
+    gap: 2px var(--spacing-sm);
 }
 
 .edu-exp-title {
     font-weight: 700;
-    color: var(--header-color);
+    color: var(--ink);
 }
 
 .edu-exp-time {
-    font-size: 0.95rem;
-    color: var(--content-color);
-    opacity: 0.85;
+    font-size: var(--font-size-sm);
+    color: var(--accent);
+    white-space: nowrap;
 }
 
 .edu-exp-org {
-    margin: 8px 0 6px;
-    font-weight: 600;
-    color: var(--content-color);
+    margin: 4px 0 6px;
+    font-style: italic;
+    color: var(--ink-muted);
 }
 
 .edu-exp-desc {
     margin: 0;
-    color: var(--content-color);
-    line-height: 1.6;
+    color: var(--ink-soft);
+    line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+    .edu-exp-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edu-exp-time {
+        white-space: normal;
+    }
+}
+
+/* ---------- Contact ---------- */
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+@media (max-width: 560px) {
+    .contact-links .btn {
+        width: 100%;
+        justify-content: center;
+    }
 }

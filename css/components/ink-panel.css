@@ -1,0 +1,25 @@
+/* ========================================
+   Ink panel: a sheet of paper with a hand-brushed ink border.
+   The rough edge comes from the #ink-rough SVG filter (js/modules/inkDefs.js),
+   applied only to the ::before layer so the text stays crisp.
+   ======================================== */
+
+.ink-panel {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(24px, 4vw, 48px);
+}
+
+.ink-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--surface);
+    border: solid var(--ink-border);
+    border-width: 2px 3px 2.5px 1.5px;
+    border-radius: 6px 14px 5px 12px / 12px 5px 14px 6px;
+    filter: url(#ink-rough);
+    transition: background-color var(--theme-fade), border-color var(--theme-fade);
+}

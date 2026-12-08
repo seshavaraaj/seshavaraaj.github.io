@@ -1,67 +1,37 @@
 /* ========================================
-   Animations Component
-   Centralized animation library
+   Animations
    ======================================== */
 
-/* ==========================================
-   KEYFRAME DEFINITIONS
-   ========================================== */
-
-/* Background Gradient Animation */
-@keyframes gradientAnimation {
-    0% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
-    }
-}
-
-/* Fade In Up - Elements slide up while fading in */
-@keyframes fadeInUp {
+@keyframes inkFadeIn {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        filter: blur(6px);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        filter: blur(0);
     }
 }
 
-/* Fade In - Simple fade */
-/* Removed unused: fadeIn */
-
-/* Fade In Down - Elements slide down while fading in */
-/* Removed unused: fadeInDown */
-
-/* Fade In Left - Elements slide from left */
-/* Removed unused: fadeInLeft */
-
-/* Fade In Right - Elements slide from right */
-/* Removed unused: fadeInRight */
-
-/* Scale In - Elements scale up */
-/* Removed unused: scaleIn */
-
-/* Shimmer Effect - Loading animation */
-@keyframes shimmer {
-    0% {
-        background-position: -200% 0;
-    }
-
-    100% {
-        background-position: 200% 0;
+@keyframes ensoDraw {
+    to {
+        stroke-dashoffset: 9;
     }
 }
 
-/* Blink Caret - For typewriter effect */
+@keyframes sunRise {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.85);
+    }
+
+    to {
+        opacity: 0.92;
+        transform: none;
+    }
+}
+
 @keyframes blink-caret {
     from,
     to {
@@ -69,51 +39,42 @@
     }
 
     50% {
-        border-color: currentColor;
+        border-color: var(--accent);
     }
 }
 
-/* Fade Effect - For tab switching */
-@keyframes fadeEffect {
-    from {
-        opacity: 0;
-    }
-
+@keyframes inkSpin {
     to {
-        opacity: 1;
+        transform: rotate(360deg);
     }
 }
 
-/* ==========================================
-   ANIMATION UTILITY CLASSES
-   ========================================== */
-
-/* ==========================================
-   INITIAL STATE (for elements that animate in)
-   ========================================== */
-
+/* Scroll reveal: ink soaks into the paper. Classes added by js/modules/scrollAnimations.js */
 .animate-on-scroll {
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    transform: translateY(24px);
+    filter: blur(4px);
+    transition: opacity 0.9s ease, transform 0.9s var(--ease-brush), filter 0.9s ease;
 }
 
 .animate-on-scroll.in-view {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+    filter: none;
 }
 
-/* ==========================================
-   PREFERS REDUCED MOTION
-   Respect user's accessibility preferences
-   ========================================== */
-
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
     *,
     *::before,
     *::after {
         animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
     }
 }

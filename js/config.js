@@ -19,11 +19,6 @@ export const config = {
     classes: {
         loading: 'loading',
         active: 'active'
-    },
-
-    display: {
-        none: 'none',
-        block: 'block'
     }
 };
 

@@ -1,82 +1,124 @@
 /* ========================================
-   Project Card Component
+   Project cards: screenshot inside a torn, brush-edged frame.
+   Title always visible; description washes in on hover / focus.
    ======================================== */
 
 .project {
     position: relative;
-    height: 300px;
-    border-radius: var(--radius-lg);
+    display: block;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
+    cursor: pointer;
+    background-color: var(--paper-deep);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    margin-bottom: 0;
-    will-change: transform;
-    contain: layout style paint;
+    -webkit-mask: var(--brush-frame) center / 100% 100% no-repeat;
+    mask: var(--brush-frame) center / 100% 100% no-repeat;
+    transition: transform 0.45s var(--ease-brush);
 }
 
-.project:hover {
-    transform: translateY(-5px) scale(1.02);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+.project:hover,
+.project:focus-visible {
+    transform: translateY(-4px) rotate(-0.4deg);
+}
+
+.project:focus-visible {
+    outline: none;
 }
 
 .project:active {
-    transform: translateY(-2px) scale(1.01);
-    transition: transform 0.1s ease;
+    transform: scale(0.99);
 }
 
-.project.loading {
-    background-color: rgba(255, 255, 255, 0.05);
-    background-image: linear-gradient(90deg,
-            rgba(255, 255, 255, 0) 0,
-            rgba(255, 255, 255, 0.1) 50%,
-            rgba(255, 255, 255, 0) 100%);
-    background-size: 200% 100%;
-    animation: shimmer 1.5s infinite;
+/* Title strip: ink wash rising from the bottom edge */
+.project-label {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 48px 22px 16px;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    line-height: 1.2;
+    color: var(--overlay-text);
+    background: linear-gradient(to top, var(--overlay) 0%, rgba(0, 0, 0, 0) 100%);
+    transition: opacity 0.35s ease;
 }
 
 .project-details {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(5px);
-    border-radius: var(--radius-lg);
+    inset: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    padding: var(--spacing-md);
+    padding: 28px;
+    background: var(--overlay);
+    color: var(--overlay-text);
     opacity: 0;
-    transition: opacity 0.3s ease;
-    text-align: center;
-    box-sizing: border-box;
+    transition: opacity 0.4s ease;
 }
 
-.project:hover .project-details {
+.project:hover .project-details,
+.project:focus-visible .project-details {
     opacity: 1;
 }
 
+.project:hover .project-label,
+.project:focus-visible .project-label {
+    opacity: 0;
+}
+
 .project h3 {
-    margin-top: 0;
-    margin-bottom: var(--spacing-sm);
-    color: #ffffff;
-    font-size: 1.5rem;
+    position: relative;
+    width: fit-content;
+    margin-bottom: 14px;
+    font-size: 1.6rem;
+    color: var(--overlay-text);
+}
+
+.project h3::after {
+    content: "";
+    position: absolute;
+    left: -6px;
+    right: -10px;
+    bottom: -6px;
+    height: 10px;
+    background: #e0573f;
+    -webkit-mask: var(--brush-swash) center / 100% 100% no-repeat;
+    mask: var(--brush-swash) center / 100% 100% no-repeat;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.6s var(--ease-brush) 0.1s;
+}
+
+.project:hover h3::after,
+.project:focus-visible h3::after {
+    clip-path: inset(0 0 0 0);
 }
 
 .project p {
-    font-size: 0.9rem;
-    line-height: 1.4;
-    margin-bottom: var(--spacing-md);
-    color: #e0e0e0;
+    margin: 0 0 14px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: rgba(244, 236, 221, 0.86);
     display: -webkit-box;
     -webkit-line-clamp: 5;
     line-clamp: 5;
     -webkit-box-orient: vertical;
     overflow: hidden;
+}
+
+.project-cta {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: #f08a74;
+}
+
+/* Touch screens have no hover: keep the title strip, skip the overlay */
+@media (hover: none) {
+    .project:hover .project-details {
+        opacity: 0;
+    }
+
+    .project:hover .project-label {
+        opacity: 1;
+    }
 }

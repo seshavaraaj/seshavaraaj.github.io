@@ -1,0 +1,122 @@
+/* ========================================
+   Theme switch: day (red sun) / night (pale moon)
+   The knob slides across a brushed track; js/modules/theme.js
+   adds an ink-spread page transition where supported.
+   ======================================== */
+
+.theme-toggle {
+    --track-w: 68px;
+    --track-h: 34px;
+    --knob: 24px;
+    flex-shrink: 0;
+    padding: 4px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle__track {
+    position: relative;
+    display: block;
+    width: var(--track-w);
+    height: var(--track-h);
+    isolation: isolate;
+}
+
+/* Brushed outline of the track */
+.theme-toggle__track::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: solid var(--ink-border);
+    border-width: 2px 2.5px 2px 1.5px;
+    border-radius: 40px 36px 42px 34px;
+    background: var(--surface);
+    filter: url(#ink-rough);
+}
+
+.theme-toggle__label {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    line-height: 1;
+    color: var(--ink-muted);
+    transition: opacity 0.3s ease;
+}
+
+.theme-toggle__label--day { left: 9px; opacity: 0; }
+.theme-toggle__label--night { right: 9px; opacity: 1; }
+
+.theme-toggle__knob {
+    position: absolute;
+    top: calc((var(--track-h) - var(--knob)) / 2);
+    left: 5px;
+    width: var(--knob);
+    height: var(--knob);
+    border-radius: 50%;
+    background: var(--accent);
+    -webkit-mask: var(--brush-dot) center / 140% 140% no-repeat;
+    mask: var(--brush-dot) center / 140% 140% no-repeat;
+    transition: transform 0.55s var(--ease-brush), background-color 0.4s ease;
+}
+
+/* Moon shadow: a paper-coloured disc that slides over the knob */
+.theme-toggle__knob::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--paper);
+    transform: translate(140%, -40%) scale(0.85);
+    transition: transform 0.55s var(--ease-brush), background-color 0.4s ease;
+}
+
+.theme-toggle:hover .theme-toggle__knob {
+    transform: scale(1.08);
+}
+
+[data-theme="dark"] .theme-toggle__knob {
+    background: var(--ink);
+    transform: translateX(calc(var(--track-w) - var(--knob) - 10px));
+}
+
+[data-theme="dark"] .theme-toggle:hover .theme-toggle__knob {
+    transform: translateX(calc(var(--track-w) - var(--knob) - 10px)) scale(1.08);
+}
+
+[data-theme="dark"] .theme-toggle__knob::after {
+    transform: translate(32%, -22%) scale(0.85);
+}
+
+[data-theme="dark"] .theme-toggle__label--day { opacity: 1; }
+[data-theme="dark"] .theme-toggle__label--night { opacity: 0; }
+
+/* Ink-spread page transition (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+    -webkit-mask-image: url('/assets/brush/splat.svg');
+    mask-image: url('/assets/brush/splat.svg');
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    /* Start fully hidden; theme.js grows the splat from the switch */
+    -webkit-mask-size: 0 0;
+    mask-size: 0 0;
+}
+
+/* While the ink spreads, freeze CSS colour transitions everywhere except the
+   switch itself, so the new theme is already settled when it is revealed. */
+.theme-switching :not(.theme-toggle, .theme-toggle *),
+.theme-switching :not(.theme-toggle, .theme-toggle *)::before,
+.theme-switching :not(.theme-toggle, .theme-toggle *)::after {
+    transition: none !important;
+}

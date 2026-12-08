@@ -1,28 +1,78 @@
 /* ========================================
-   Button Component
+   Buttons: a single loaded-brush stroke of ink behind the label
    ======================================== */
 
 .btn {
-    display: inline-block;
-    padding: 12px 24px;
-    margin-top: var(--spacing-sm);
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid var(--glass-border);
-    color: var(--button-text-color);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 30px;
+    border: 0;
+    background: none;
+    color: var(--paper);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
     text-decoration: none;
-    font-weight: bold;
-    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-    will-change: transform;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s var(--ease-brush);
 }
 
-.btn:hover {
-    background: rgba(255, 255, 255, 0.3);
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+.btn::before {
+    content: "";
+    position: absolute;
+    inset: 0 -4px;
+    z-index: -1;
+    background: var(--ink);
+    -webkit-mask: var(--brush-blob) center / 100% 100% no-repeat;
+    mask: var(--brush-blob) center / 100% 100% no-repeat;
+    transition: background-color 0.3s ease, transform 0.4s var(--ease-brush);
+}
+
+.btn:hover,
+.btn:focus-visible {
+    color: var(--accent-ink);
+    transform: translateY(-2px);
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+    background: var(--accent);
+    transform: scaleX(1.04) rotate(-0.6deg);
 }
 
 .btn:active {
     transform: translateY(0) scale(0.98);
-    transition: transform 0.1s ease;
+}
+
+.btn svg {
+    flex-shrink: 0;
+}
+
+/* Ghost: ink text with a brushed underline */
+.btn-ghost {
+    color: var(--ink);
+}
+
+.btn-ghost::before {
+    inset: auto -4px 4px;
+    height: 12px;
+    background: var(--accent);
+    opacity: 0.8;
+    -webkit-mask-image: var(--brush-swash);
+    mask-image: var(--brush-swash);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+    color: var(--ink);
+}
+
+.btn-ghost:hover::before,
+.btn-ghost:focus-visible::before {
+    opacity: 1;
+    transform: scaleY(1.3);
 }
