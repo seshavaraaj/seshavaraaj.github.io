@@ -143,8 +143,7 @@
     align-items: center;
     justify-content: center;
     background: var(--paper-deep);
-    -webkit-mask: var(--brush-frame) center / 100% 100% no-repeat;
-    mask: var(--brush-frame) center / 100% 100% no-repeat;
+    border-radius: 4px;
 }
 
 /* Loading: a spinning enso */
@@ -205,8 +204,7 @@
     cursor: pointer;
     background: var(--paper-deep);
     opacity: 0.6;
-    -webkit-mask: var(--brush-frame) center / 100% 100% no-repeat;
-    mask: var(--brush-frame) center / 100% 100% no-repeat;
+    border-radius: 4px;
     transition: opacity 0.3s ease, transform 0.3s var(--ease-brush);
 }
 
@@ -230,7 +228,7 @@
     object-fit: contain;
 }
 
-/* Vermilion brush mark under the active thumbnail */
+/* Vermilion bar under the active thumbnail */
 .steam-thumb::after {
     content: "";
     position: absolute;
@@ -238,10 +236,9 @@
     left: 8%;
     right: 8%;
     bottom: 4px;
-    height: 7px;
+    height: 3px;
     background: var(--accent);
-    -webkit-mask: var(--brush-swash-short) center / 100% 100% no-repeat;
-    mask: var(--brush-swash-short) center / 100% 100% no-repeat;
+    border-radius: 2px;
     clip-path: inset(0 100% 0 0);
     transition: clip-path 0.4s var(--ease-brush);
 }

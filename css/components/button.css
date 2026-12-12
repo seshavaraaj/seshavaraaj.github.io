@@ -21,7 +21,8 @@
     transition: color 0.3s ease, transform 0.3s var(--ease-brush);
 }
 
-.btn::before {
+.btn::before,
+.btn::after {
     content: "";
     position: absolute;
     /* Extra room on the right: the dry, frayed tail sits past the last letter */
@@ -29,10 +30,11 @@
     z-index: -1;
     background: var(--ink);
     --broad-head: 2.35em;
-    --broad-tail: 3.6em;
+    --broad-tail: 2.2em;
     /* Three-piece broad stroke: the knot (head) and the dry tail keep their
        shape at any label length; only the plain wet middle stretches.
-       Cap widths are the piece proportions (head 0.72, tail 1.16 x height). */
+       Cap widths are the piece proportions (head 0.72, tail 0.70 x height);
+       the tail piece ends where its ink ends, so both ends sit at the box edges. */
     -webkit-mask:
         var(--brush-broad-head) 0 50% / var(--broad-head) 100% no-repeat,
         var(--brush-broad-tail) 100% 50% / var(--broad-tail) 100% no-repeat,
@@ -41,7 +43,14 @@
         var(--brush-broad-head) 0 50% / var(--broad-head) 100% no-repeat,
         var(--brush-broad-tail) 100% 50% / var(--broad-tail) 100% no-repeat,
         var(--brush-broad-body) calc(var(--broad-head) - 1px) 50% / calc(100% - var(--broad-head) - var(--broad-tail) + 2px) 100% no-repeat;
-    transition: background-color 0.3s ease, transform 0.4s var(--ease-brush);
+}
+
+/* Red stroke: same brush shape, painted over the ink from left to right on hover */
+.btn::after {
+    background: var(--accent);
+    clip-path: inset(0 100% 0 0);
+    /* Leaving: the red lifts off quicker than it went on */
+    transition: clip-path 0.3s ease;
 }
 
 .btn:hover,
@@ -50,10 +59,10 @@
     transform: translateY(-2px);
 }
 
-.btn:hover::before,
-.btn:focus-visible::before {
-    background: var(--accent);
-    transform: scaleX(1.04) rotate(-0.6deg);
+.btn:hover::after,
+.btn:focus-visible::after {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 0.55s var(--ease-brush);
 }
 
 .btn:active {
@@ -65,6 +74,10 @@
 }
 
 /* Ghost: ink text with a brushed underline */
+.btn-ghost::after {
+    content: none;
+}
+
 .btn-ghost {
     color: var(--ink);
 }
@@ -74,8 +87,10 @@
     height: 12px;
     background: var(--accent);
     opacity: 0.8;
-    -webkit-mask-image: var(--brush-swash-short);
-    mask-image: var(--brush-swash-short);
+    /* Full shorthand: mask-image alone would inherit the base's head-sized layer */
+    -webkit-mask: var(--brush-swash-short) center / 100% 100% no-repeat;
+    mask: var(--brush-swash-short) center / 100% 100% no-repeat;
+    transition: opacity 0.3s ease, transform 0.4s var(--ease-brush);
 }
 
 .btn-ghost:hover,

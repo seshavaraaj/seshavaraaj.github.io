@@ -24,8 +24,9 @@
 .tab-btn::after {
     content: "";
     position: absolute;
+    /* Right a little wider: the last few px of the stroke are faint dry streaks */
     left: -4px;
-    right: -4px;
+    right: -10px;
     bottom: 0;
     height: 11px;
     background: var(--accent);

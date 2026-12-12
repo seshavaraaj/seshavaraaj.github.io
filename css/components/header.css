@@ -86,8 +86,9 @@
 .site-nav a::after {
     content: "";
     position: absolute;
+    /* Right a little wider: the last few px of the stroke are faint dry streaks */
     left: -6px;
-    right: -6px;
+    right: -11px;
     bottom: 0;
     height: 10px;
     background: var(--accent);

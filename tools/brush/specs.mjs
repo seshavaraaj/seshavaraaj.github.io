@@ -70,7 +70,9 @@ function vline({ w, h, seed }) {
  * only the plain, wet middle stretches. Same anatomy as the swash: angled
  * pressed knot, straight body, ink running dry at the exit (kasure).
  */
-const BROAD = { L: 600, H: 64, head: 46, tail: 74 };
+// inkEnd: where the dry tail's ink actually stops (measured). The tail piece
+// is cut there, so its right edge is the stroke's visible end, not empty paper.
+const BROAD = { L: 600, H: 64, head: 46, tail: 74, inkEnd: 571 };
 function broad({ seed }) {
     const { L, H, tail } = BROAD;
     const dryFrom = (L - tail + 8) / L;
@@ -105,12 +107,12 @@ function broad({ seed }) {
 }
 
 function broadPieces(seed) {
-    const { L, H, head, tail } = BROAD;
+    const { L, H, head, tail, inkEnd } = BROAD;
     const body = broad({ seed }).toPaths();
     return {
         head: svgDocument({ viewBox: `0 0 ${head} ${H}`, body, stretch: true }),
         body: svgDocument({ viewBox: `${head} 0 ${L - head - tail} ${H}`, body, stretch: true }),
-        tail: svgDocument({ viewBox: `${L - tail} 0 ${tail} ${H}`, body, stretch: true })
+        tail: svgDocument({ viewBox: `${L - tail} 0 ${inkEnd - (L - tail)} ${H}`, body, stretch: true })
     };
 }
 
@@ -280,8 +282,10 @@ function borderSide({ vertical, seed }) {
 const SEAL = stamp({ x: 5, y: 5, w: 54, h: 54, radius: 7, voids: 0.12, seed: 4 });
 
 export const assets = {
-    'swash.svg': () => wrap('0 0 480 20', swash({ w: 480, h: 20, body: 10.5, bristles: 12, seed: 11 }), { stretch: true }),
-    'swash-short.svg': () => wrap('0 0 120 12', swash({ w: 120, h: 12, body: 6.6, bristles: 7, seed: 5, dryStart: 0.55, depletion: 1.15 }), { stretch: true }),
+    // Swash viewBoxes are cropped to the ink (measured), so the stroke's ends sit
+    // at the box edges and CSS offsets around the text stay symmetric.
+    'swash.svg': () => wrap('4 0 436 20', swash({ w: 480, h: 20, body: 10.5, bristles: 12, seed: 11 }), { stretch: true }),
+    'swash-short.svg': () => wrap('2 0 100 12', swash({ w: 120, h: 12, body: 6.6, bristles: 7, seed: 5, dryStart: 0.55, depletion: 1.15 }), { stretch: true }),
     'vline.svg': () => wrap('0 0 10 700', vline({ w: 10, h: 700, seed: 3 }), { stretch: true }),
     ...(() => {
         const parts = broadPieces(8);

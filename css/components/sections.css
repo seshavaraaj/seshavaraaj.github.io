@@ -194,7 +194,7 @@ html:not(.js) .section-title::after {
     background: var(--ink-faint);
     /* Piece proportions as in button.css, for a ~36px chip */
     --broad-head: 1.5em;
-    --broad-tail: 2.2em;
+    --broad-tail: 1.35em;
     -webkit-mask:
         var(--brush-broad-head) 0 50% / var(--broad-head) 100% no-repeat,
         var(--brush-broad-tail) 100% 50% / var(--broad-tail) 100% no-repeat,
