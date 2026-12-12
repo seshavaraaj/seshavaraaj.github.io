@@ -1,7 +1,7 @@
 /* ========================================
    Ink panel: a sheet of paper with a hand-brushed ink border.
    ::before is the paper; ::after is the border, four generated brush strokes
-   used as a mask (--brush-border in variables.css).
+   used as a mask (--brush-border in tokens/brush.css).
    ======================================== */
 
 .ink-panel {

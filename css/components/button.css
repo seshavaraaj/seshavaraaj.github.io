@@ -74,15 +74,15 @@
 }
 
 /* Ghost: ink text with a brushed underline */
-.btn-ghost::after {
+.btn--ghost::after {
     content: none;
 }
 
-.btn-ghost {
+.btn--ghost {
     color: var(--ink);
 }
 
-.btn-ghost::before {
+.btn--ghost::before {
     inset: auto -14px 4px -4px;
     height: 12px;
     background: var(--accent);
@@ -93,13 +93,13 @@
     transition: opacity 0.3s ease, transform 0.4s var(--ease-brush);
 }
 
-.btn-ghost:hover,
-.btn-ghost:focus-visible {
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
     color: var(--ink);
 }
 
-.btn-ghost:hover::before,
-.btn-ghost:focus-visible::before {
+.btn--ghost:hover::before,
+.btn--ghost:focus-visible::before {
     opacity: 1;
     transform: scaleY(1.3);
 }

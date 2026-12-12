@@ -1,0 +1,21 @@
+/* ========================================
+   Education & Experience: two timelines side by side
+   ======================================== */
+
+.experience__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-lg) clamp(32px, 5vw, 64px);
+}
+
+.experience__heading {
+    font-size: var(--font-size-lg);
+    color: var(--ink-soft);
+    margin-bottom: var(--spacing-md);
+}
+
+@media (max-width: 760px) {
+    .experience__grid {
+        grid-template-columns: 1fr;
+    }
+}

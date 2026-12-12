@@ -1,0 +1,36 @@
+/* ========================================
+   Hanko: the red seal logo (brush gamepad, inline SVG so it follows the
+   theme's red). Markup: js/components/hanko.js
+   ======================================== */
+
+.hanko {
+    display: inline-block;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: var(--accent);
+    -webkit-mask: var(--brush-seal) center / 100% 100% no-repeat;
+    mask: var(--brush-seal) center / 100% 100% no-repeat;
+    transition: background-color var(--theme-fade);
+}
+
+.hanko__icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.hanko__body {
+    fill: #fbf3e6;
+}
+
+/* D-pad and buttons are cut out in the seal colour */
+.hanko__cut {
+    fill: var(--accent);
+    transition: fill var(--theme-fade);
+}
+
+.hanko--small {
+    width: 32px;
+    height: 32px;
+}

@@ -1,15 +1,16 @@
 /* ========================================
-   Project category tabs
+   Tabs: labels underlined by a vermilion swash when selected.
+   Markup and keys: js/components/tabs.js (state is aria-selected)
    ======================================== */
 
-.tabs {
+.tabs__list {
     display: flex;
     flex-wrap: wrap;
     gap: 4px clamp(12px, 3vw, 32px);
     margin: 0 0 var(--spacing-lg);
 }
 
-.tab-btn {
+.tabs__tab {
     position: relative;
     padding: 6px 6px 10px;
     background: none;
@@ -21,7 +22,7 @@
     transition: color 0.25s ease;
 }
 
-.tab-btn::after {
+.tabs__tab::after {
     content: "";
     position: absolute;
     /* Right a little wider: the last few px of the stroke are faint dry streaks */
@@ -36,29 +37,33 @@
     transition: clip-path 0.5s var(--ease-brush);
 }
 
-.tab-btn:hover {
+.tabs__tab:hover {
     color: var(--ink-soft);
 }
 
-.tab-btn.active {
+.tabs__tab[aria-selected="true"] {
     color: var(--ink);
 }
 
-.tab-btn.active::after {
+.tabs__tab[aria-selected="true"]::after {
     clip-path: inset(0 0 0 0);
 }
 
-.tab-content {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-    gap: clamp(16px, 2.5vw, 28px);
+.tabs__panel {
     animation: inkFadeIn 0.6s ease;
 }
 
-.tab-content > p {
-    grid-column: 1 / -1;
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--font-size-lg);
-    color: var(--ink-muted);
+.tabs__panel:focus-visible {
+    outline-offset: 8px;
+}
+
+/* Phones: all category labels on one line */
+@media (max-width: 480px) {
+    .tabs__list {
+        gap: 4px 10px;
+    }
+
+    .tabs__tab {
+        font-size: 1.1rem;
+    }
 }

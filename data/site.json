@@ -1,0 +1,79 @@
+{
+  "name": "Seshavaraaj Y",
+  "cv": "data/Seshavaraaj Y (Resume).pdf",
+  "hero": {
+    "kicker": {
+      "ja": "自己紹介",
+      "text": "About me"
+    },
+    "roles": [
+      "Unity Developer",
+      "Game Programmer"
+    ],
+    "about": "Unity/C# game programmer with internship experience across mixed-reality, multiplayer and horror projects, from motion-tracking integration to event-driven performance optimization and modular gameplay and interaction systems. I own systems end to end, from architecture through implementation, and work closely with design, art and engineering to ship polished games.",
+    "vertical": "ゲーム開発者",
+    "actions": [
+      {
+        "label": "View projects",
+        "href": "#projects"
+      },
+      {
+        "label": "Download CV",
+        "kind": "cv",
+        "style": "ghost"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "projects",
+      "title": "Projects",
+      "ja": "作品",
+      "nav": "Projects",
+      "icon": "folder"
+    },
+    {
+      "id": "experience",
+      "title": "Education & Experience",
+      "ja": "経歴",
+      "nav": "Experience",
+      "icon": "cap"
+    },
+    {
+      "id": "skills",
+      "title": "Skills",
+      "ja": "技能",
+      "nav": "Skills",
+      "icon": "code"
+    },
+    {
+      "id": "contact",
+      "title": "Contact Me",
+      "ja": "連絡",
+      "nav": "Contact",
+      "icon": "mail"
+    }
+  ],
+  "contact": [
+    {
+      "label": "Open in Gmail",
+      "href": "https://mail.google.com/mail/?view=cm&fs=1&to=seshav619@gmail.com",
+      "icon": "gmail"
+    },
+    {
+      "label": "Message on WhatsApp",
+      "href": "https://wa.me/918610413546",
+      "icon": "whatsapp"
+    },
+    {
+      "label": "Visit LinkedIn",
+      "href": "https://www.linkedin.com/in/seshavaraaj-y",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Download CV",
+      "kind": "cv",
+      "icon": "download"
+    }
+  ]
+}

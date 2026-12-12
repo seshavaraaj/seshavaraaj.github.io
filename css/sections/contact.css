@@ -1,0 +1,16 @@
+/* ========================================
+   Contact links
+   ======================================== */
+
+.contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+@media (max-width: 560px) {
+    .contact__links .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

@@ -5,8 +5,9 @@
  */
 import {
     stroke, blot, stamp, widthProfile, lineCenter, arcCenter,
-    svgDocument, InkLayers, polygonPath, mulberry32
-} from '../../js/modules/brushStroke.js';
+    svgDocument, InkLayers, polygonPath
+} from './stroke.js';
+import { mulberry32 } from '../../js/lib/random.js';
 
 /* Horizontal stroke written left to right, ending in dry-brush kasure. */
 function swash({ w, h, body, bristles, seed, dryStart = 0.32, depletion = 0.8 }) {

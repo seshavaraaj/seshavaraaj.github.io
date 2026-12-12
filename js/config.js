@@ -1,38 +1,47 @@
+/**
+ * Site-wide constants. Content (text, links, projects) lives in data/*.json,
+ * not here; this file only holds behaviour settings.
+ */
 export const config = {
-    // Path configuration
-    paths: {
-        baseURL: '/',  // Base URL for all assets
-        imagesDir: 'data/Images/',
-        dataDir: 'data/'
+    /** Content files, fetched once at start-up (see core/content.js). */
+    dataFiles: {
+        site: 'data/site.json',
+        experience: 'data/experience.json',
+        skills: 'data/skills.json',
+        projects: 'data/projects.json'
     },
 
-    // Typewriter settings
+    /** Root-relative on purpose: the site is served from the domain root. */
+    iconSprite: '/assets/icons.svg',
+
     typewriter: {
-        elementId: 'dynamic-title',
-        titles: ["Unity Developer", "Game Programmer"],
         typingSpeed: 150,
         deletingSpeed: 75,
         pauseAfterTyping: 2000,
         pauseBeforeNextWord: 500
     },
 
-    classes: {
-        loading: 'loading',
-        active: 'active'
+    reveal: {
+        rootMargin: '0px 0px -8% 0px',
+        threshold: 0.08,
+        /** Seconds between neighbouring cards fading in. */
+        stagger: 0.08,
+        /** The stagger restarts every this many cards. */
+        staggerCycle: 6
+    },
+
+    theme: {
+        /** Also hard-coded in js/theme-boot.js, which cannot import modules. */
+        storageKey: 'theme',
+        revealMs: 900
+    },
+
+    gallery: {
+        swipeThreshold: 50
+    },
+
+    dialog: {
+        /** Must match the longest transition in css/components/dialog.css. */
+        closeMs: 400
     }
 };
-
-// Utility function to resolve paths to absolute URLs
-export function resolveAssetPath(relativePath) {
-    if (!relativePath) return '';
-    
-    // If path is already absolute (starts with http/https or /), return as-is
-    if (relativePath.startsWith('http://') || 
-        relativePath.startsWith('https://') || 
-        relativePath.startsWith('/')) {
-        return relativePath;
-    }
-    
-    // Convert relative path to absolute by prepending base URL
-    return config.paths.baseURL + relativePath;
-}

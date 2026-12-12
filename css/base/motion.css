@@ -1,0 +1,66 @@
+/* ========================================
+   Shared keyframes and the reduced-motion switch
+   ======================================== */
+
+@keyframes inkFadeIn {
+    from {
+        opacity: 0;
+        filter: blur(6px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes ensoDraw {
+    to {
+        stroke-dashoffset: 9;
+    }
+}
+
+@keyframes sunRise {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.85);
+    }
+
+    to {
+        opacity: 0.92;
+        transform: none;
+    }
+}
+
+@keyframes blink-caret {
+    from,
+    to {
+        border-color: transparent;
+    }
+
+    50% {
+        border-color: var(--accent);
+    }
+}
+
+@keyframes inkSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+}

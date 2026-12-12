@@ -1,0 +1,59 @@
+{
+  "groups": [
+    {
+      "title": "Engines",
+      "items": [
+        {
+          "label": "Unity Engine",
+          "icon": "unity"
+        },
+        {
+          "label": "Unreal Engine (Blueprints)",
+          "icon": "unreal"
+        },
+        {
+          "label": "Godot",
+          "icon": "godot"
+        }
+      ]
+    },
+    {
+      "title": "Programming Languages",
+      "items": [
+        {
+          "label": "C++",
+          "icon": "cpp"
+        },
+        {
+          "label": "C#",
+          "icon": "csharp"
+        },
+        {
+          "label": "GDScript",
+          "icon": "gdscript"
+        }
+      ]
+    },
+    {
+      "title": "Tools",
+      "items": [
+        {
+          "label": "Visual Studio",
+          "icon": "visual-studio"
+        },
+        {
+          "label": "Visual Studio Code",
+          "icon": "vscode"
+        },
+        {
+          "label": "Git",
+          "icon": "git"
+        },
+        {
+          "label": "UI/UX Basics",
+          "icon": "layout"
+        }
+      ]
+    }
+  ]
+}

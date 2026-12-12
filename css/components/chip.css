@@ -1,0 +1,45 @@
+/* ========================================
+   Chip: a word brushed onto a pale ink wash, with an optional icon.
+   Same three-piece broad stroke as the buttons (see button.css).
+   ======================================== */
+
+/* Each skill sits on a pale ink wash, like a word brushed onto paper */
+.chip {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px 6px 12px;
+    color: var(--ink);
+    line-height: 1.4;
+}
+
+/* Monochrome icon in soft ink, left of the label */
+.chip__icon {
+    flex: none;
+    width: 1.05em;
+    height: 1.05em;
+    color: var(--ink-soft);
+    opacity: 0.85;
+}
+
+.chip::before {
+    content: "";
+    position: absolute;
+    /* Extra room on the right: the dry, frayed tail sits past the label */
+    inset: 0 -9px 0 -8px;
+    z-index: -1;
+    background: var(--ink-faint);
+    /* Piece proportions as in button.css, for a ~36px chip */
+    --broad-head: 1.5em;
+    --broad-tail: 1.35em;
+    -webkit-mask:
+        var(--brush-broad-head) 0 50% / var(--broad-head) 100% no-repeat,
+        var(--brush-broad-tail) 100% 50% / var(--broad-tail) 100% no-repeat,
+        var(--brush-broad-body) calc(var(--broad-head) - 1px) 50% / calc(100% - var(--broad-head) - var(--broad-tail) + 2px) 100% no-repeat;
+    mask:
+        var(--brush-broad-head) 0 50% / var(--broad-head) 100% no-repeat,
+        var(--brush-broad-tail) 100% 50% / var(--broad-tail) 100% no-repeat,
+        var(--brush-broad-body) calc(var(--broad-head) - 1px) 50% / calc(100% - var(--broad-head) - var(--broad-tail) + 2px) 100% no-repeat;
+}

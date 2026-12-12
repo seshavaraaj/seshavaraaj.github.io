@@ -1,0 +1,42 @@
+/* ========================================
+   The page ground: paper grain and ink-wash mountains
+   ======================================== */
+
+/* Paper grain over the whole page, under the content */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--grain);
+    background-size: 260px 260px;
+    opacity: var(--grain-opacity);
+}
+
+/* Ink-wash mountains, injected by js/components/inkDefs.js */
+.ink-backdrop {
+    position: fixed;
+    inset: auto 0 0 0;
+    height: min(46vh, 420px);
+    z-index: -2;
+    pointer-events: none;
+}
+
+.ink-backdrop svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.ink-backdrop .mountain-far { fill: var(--mountain-far); }
+.ink-backdrop .mountain-mid { fill: var(--mountain-mid); }
+.ink-backdrop .mountain-near { fill: var(--mountain-near); }
+
+/* Holder for the shared SVG filters */
+.ink-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}

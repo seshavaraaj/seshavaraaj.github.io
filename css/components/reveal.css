@@ -1,0 +1,16 @@
+/* ========================================
+   Scroll reveal: ink soaks into the paper.
+   Classes added by js/components/reveal.js
+   ======================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(4px);
+    transition: opacity 0.9s ease, transform 0.9s var(--ease-brush), filter 0.9s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+}

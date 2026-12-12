@@ -1,0 +1,106 @@
+/* ========================================
+   Site header: seal + name, nav, theme switch
+   ======================================== */
+
+.site-header {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: var(--spacing-md) var(--page-pad);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md) var(--spacing-lg);
+    flex-wrap: wrap;
+    animation: inkFadeIn 0.9s ease both;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+    text-decoration: none;
+    margin-right: auto;
+}
+
+.brand__name {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+}
+
+.site-nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px clamp(8px, 2vw, 24px);
+}
+
+.site-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 4px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.25s ease;
+}
+
+/* Vermilion brush stroke that sweeps in under the link */
+.site-nav__link::after {
+    content: "";
+    position: absolute;
+    /* Right a little wider: the last few px of the stroke are faint dry streaks */
+    left: -6px;
+    right: -11px;
+    bottom: 0;
+    height: 10px;
+    background: var(--accent);
+    -webkit-mask: var(--brush-swash-short) center / 100% 100% no-repeat;
+    mask: var(--brush-swash-short) center / 100% 100% no-repeat;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.45s var(--ease-brush);
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+    color: var(--ink);
+}
+
+.site-nav__link:hover::after,
+.site-nav__link:focus-visible::after {
+    clip-path: inset(0 0 0 0);
+}
+
+@media (max-width: 760px) {
+    .site-header {
+        gap: var(--spacing-sm) var(--spacing-md);
+    }
+
+    .site-nav {
+        order: 3;
+        width: 100%;
+    }
+
+    .site-nav__list {
+        justify-content: space-between;
+    }
+
+    .site-nav__link {
+        font-size: 0.92rem;
+        gap: 6px;
+    }
+}
+
+@media (max-width: 420px) {
+    .brand__name {
+        font-size: 1.1rem;
+    }
+
+    .site-nav__link svg {
+        display: none;
+    }
+}

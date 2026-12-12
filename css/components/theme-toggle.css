@@ -1,6 +1,6 @@
 /* ========================================
    Theme switch: day (red sun) / night (pale moon)
-   The knob slides across a brushed track; js/modules/theme.js
+   The knob slides across a brushed track; js/core/theme.js
    adds an ink-spread page transition where supported.
    ======================================== */
 
@@ -111,8 +111,8 @@
 }
 
 ::view-transition-new(root) {
-    -webkit-mask-image: url('/assets/brush/splat.svg');
-    mask-image: url('/assets/brush/splat.svg');
+    -webkit-mask-image: var(--brush-splat);
+    mask-image: var(--brush-splat);
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
     /* Start fully hidden; theme.js grows the splat from the switch */

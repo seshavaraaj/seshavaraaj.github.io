@@ -1,0 +1,16 @@
+/* ========================================
+   Projects: a grid of cards inside each category tab
+   ======================================== */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: clamp(16px, 2.5vw, 28px);
+}
+
+.project-grid__empty {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--font-size-lg);
+    color: var(--ink-muted);
+}

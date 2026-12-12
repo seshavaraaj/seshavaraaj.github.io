@@ -1,0 +1,33 @@
+{
+  "education": [
+    {
+      "title": "Bachelor of Science (B.Sc), Game Programming",
+      "time": "2023 - 2026",
+      "org": "ICAT Design and Media College, Chennai"
+    },
+    {
+      "title": "Senior Secondary (XII), Science",
+      "time": "Year of completion: 2023",
+      "org": "The Hindu Senior Secondary School, Chennai City (CBSE board)"
+    },
+    {
+      "title": "Secondary (X)",
+      "time": "Year of completion: 2021",
+      "org": "The Hindu Senior Secondary School, Chennai City (CBSE board)"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Unity Game Developer Intern",
+      "time": "June 2026 - September 2026",
+      "org": "Rural Games",
+      "description": "Served as Unity Developer lead for the first 2.5 months of an immersive first-person horror project, coordinating a team of 4 while building the event system, sound system, and a proximity-based interaction system for doors, windows, pickups and other interactables. Continued as a core gameplay developer, building a CCTV-camera shader, animation targeting logic, and a player boundary/traversal system. Evaluated and hired 2 junior game developers from a pool of 10 candidates through technical interviews on the Observer design pattern."
+    },
+    {
+      "title": "Unity Game Developer Intern",
+      "time": "Feb 2026 - May 2026",
+      "org": "Chillout Studio",
+      "description": "Built and shipped 2 mixed-reality games and contributed across a portfolio of 25 brain-training and puzzle titles in Unity. Integrated TensorFlow-based real-time human motion and pose detection to drive core gameplay, implemented PlayFab for global app configuration across the studio's portfolio, and reduced per-frame overhead and input latency by moving gameplay logic from Unity's update loop to an event-driven trigger architecture."
+    }
+  ]
+}

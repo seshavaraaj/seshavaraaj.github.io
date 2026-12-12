@@ -7,273 +7,28 @@
     <meta name="theme-color" content="#f2ebdd">
     <meta name="description" content="Unity/C# game programmer with internship experience across mixed-reality, multiplayer and horror projects. Portfolio of game projects and systems.">
     <title>Seshavaraaj Y</title>
-    <script>
-        /* Set the theme before first paint so there is no flash of the wrong theme. */
-        (function () {
-            var theme = 'light';
-            try {
-                var saved = localStorage.getItem('theme');
-                if (saved === 'light' || saved === 'dark') theme = saved;
-                else if (window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
-            } catch (e) { }
-            document.documentElement.setAttribute('data-theme', theme);
-            document.documentElement.classList.add('js');
-        })();
-    </script>
+    <!-- Page content is rendered by js/main.js from data/*.json. -->
+    <script src="js/theme-boot.js"></script>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&family=Yuji+Boku&display=swap">
-    <link rel="stylesheet" href="css/main.css?v=4.2">
+    <link rel="stylesheet" href="css/main.css?v=5.0">
+    <link rel="modulepreload" href="js/main.js">
 </head>
 
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
-        <a class="brand" href="#about" aria-label="Seshavaraaj Y, back to top">
-            <span class="hanko" aria-hidden="true">
-                <svg class="hanko__icon" viewBox="5 5 54 54" focusable="false">
-                    <g filter="url(#ink-brush)" transform="translate(32 33.5) scale(0.88) translate(-32 -33.5)">
-                        <path class="hanko__body" d="M19 21 H45 C51 21 54 25 55.5 31 L57.6 41 C58.6 46 54.6 48.6 51 45.6 L45.4 40.4 H18.6 L13 45.6 C9.4 48.6 5.4 46 6.4 41 L8.5 31 C10 25 13 21 19 21 Z" />
-                        <path class="hanko__cut" d="M18.6 27.6 h3.2 v3.6 h3.6 v3.2 h-3.6 v3.6 h-3.2 v-3.6 h-3.6 v-3.2 h3.6 Z" />
-                        <circle class="hanko__cut" cx="43.6" cy="29.6" r="2.4" />
-                        <circle class="hanko__cut" cx="48.4" cy="34.6" r="2.4" />
-                    </g>
-                </svg>
-            </span>
-            <span class="brand-name">Seshavaraaj Y</span>
-        </a>
-
-        <nav class="site-nav" aria-label="Main">
-            <ul>
-                <li><a href="#projects-container">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-                    </svg>
-                    Projects
-                </a></li>
-                <li><a href="#education-experience">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M22 12l-10 7L2 12l10-7 10 7z"></path>
-                        <path d="M6 16v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3"></path>
-                    </svg>
-                    Experience
-                </a></li>
-                <li><a href="#skills">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="16 18 22 12 16 6"></polyline>
-                        <polyline points="8 6 2 12 8 18"></polyline>
-                    </svg>
-                    Skills
-                </a></li>
-                <li><a href="#contact">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                        <polyline points="22,6 12,13 2,6"></polyline>
-                    </svg>
-                    Contact
-                </a></li>
-                <li><a href="data/Seshavaraaj%20Y%20(Resume).pdf" download>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    CV
-                </a></li>
-            </ul>
-        </nav>
-
-        <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark theme">
-            <span class="theme-toggle__track" aria-hidden="true">
-                <span class="theme-toggle__label theme-toggle__label--day" lang="ja">昼</span>
-                <span class="theme-toggle__label theme-toggle__label--night" lang="ja">夜</span>
-                <span class="theme-toggle__knob"></span>
-            </span>
-        </button>
-    </header>
-
     <main id="main">
-        <section id="about" class="hero">
-            <div class="hero-text">
-                <p class="hero-kicker"><span lang="ja">自己紹介</span> About me</p>
-                <h1 class="hero-name">Seshavaraaj Y</h1>
-                <p class="hero-role"><span id="dynamic-title"></span></p>
-                <p class="hero-about">Unity/C# game programmer with internship experience across mixed-reality, multiplayer and
-                    horror projects, from motion-tracking integration to event-driven performance optimization and
-                    modular gameplay and interaction systems. I own systems end to end, from architecture through
-                    implementation, and work closely with design, art and engineering to ship polished games.</p>
-                <div class="hero-actions">
-                    <a class="btn" href="#projects-container">View projects</a>
-                    <a class="btn btn-ghost" href="data/Seshavaraaj%20Y%20(Resume).pdf" download>Download CV</a>
-                </div>
-            </div>
-
-            <div class="hero-art" aria-hidden="true">
-                <p class="hero-vertical" lang="ja">ゲーム開発者</p>
-                <svg class="enso" viewBox="0 0 400 400">
-                    <defs>
-                        <mask id="enso-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
-                            <circle class="enso-draw" cx="200" cy="200" r="149" fill="none" stroke="#fff" stroke-width="56"
-                                stroke-linecap="round" pathLength="100" transform="rotate(-60 200 200)" />
-                        </mask>
-                    </defs>
-                    <!-- Sun and enso are generated by tools/brush/build.mjs -->
-                    <use class="enso-sun" href="/assets/brush/sun.svg#sun" />
-                    <g mask="url(#enso-reveal)">
-                        <use class="enso-ink" href="/assets/brush/enso.svg#enso" />
-                    </g>
-                </svg>
-            </div>
-        </section>
-
-        <section id="education-experience" class="ink-panel">
-            <h2 class="section-title"><span class="title-ja" lang="ja">経歴</span>Education &amp; Experience</h2>
-            <div class="edu-exp-grid">
-                <div class="edu-exp-column">
-                    <h3 class="edu-exp-heading">Education</h3>
-                    <ol class="edu-exp-list">
-                        <li class="edu-exp-item">
-                            <div class="edu-exp-meta">
-                                <span class="edu-exp-title">Bachelor of Science (B.Sc), Game Programming</span>
-                                <span class="edu-exp-time">2023 - 2026</span>
-                            </div>
-                            <p class="edu-exp-org">ICAT Design and Media College, Chennai</p>
-                        </li>
-                        <li class="edu-exp-item">
-                            <div class="edu-exp-meta">
-                                <span class="edu-exp-title">Senior Secondary (XII), Science</span>
-                                <span class="edu-exp-time">Year of completion: 2023</span>
-                            </div>
-                            <p class="edu-exp-org">The Hindu Senior Secondary School, Chennai City (CBSE board)</p>
-                        </li>
-                        <li class="edu-exp-item">
-                            <div class="edu-exp-meta">
-                                <span class="edu-exp-title">Secondary (X)</span>
-                                <span class="edu-exp-time">Year of completion: 2021</span>
-                            </div>
-                            <p class="edu-exp-org">The Hindu Senior Secondary School, Chennai City (CBSE board)</p>
-                        </li>
-                    </ol>
-                </div>
-                <div class="edu-exp-column">
-                    <h3 class="edu-exp-heading">Experience</h3>
-                    <ol class="edu-exp-list">
-                        <li class="edu-exp-item">
-                            <div class="edu-exp-meta">
-                                <span class="edu-exp-title">Unity Game Developer Intern</span>
-                                <span class="edu-exp-time">June 2026 - September 2026</span>
-                            </div>
-                            <p class="edu-exp-org">Rural Games</p>
-                            <p class="edu-exp-desc">Served as Unity Developer lead for the first 2.5 months of an immersive first-person horror project, coordinating a team of 4 while building the event system, sound system, and a proximity-based interaction system for doors, windows, pickups and other interactables. Continued as a core gameplay developer, building a CCTV-camera shader, animation targeting logic, and a player boundary/traversal system. Evaluated and hired 2 junior game developers from a pool of 10 candidates through technical interviews on the Observer design pattern.</p>
-                        </li>
-                        <li class="edu-exp-item">
-                            <div class="edu-exp-meta">
-                                <span class="edu-exp-title">Unity Game Developer Intern</span>
-                                <span class="edu-exp-time">Feb 2026 - May 2026</span>
-                            </div>
-                            <p class="edu-exp-org">Chillout Studio</p>
-                            <p class="edu-exp-desc">Built and shipped 2 mixed-reality games and contributed across a portfolio of 25 brain-training and puzzle titles in Unity. Integrated TensorFlow-based real-time human motion and pose detection to drive core gameplay, implemented PlayFab for global app configuration across the studio's portfolio, and reduced per-frame overhead and input latency by moving gameplay logic from Unity's update loop to an event-driven trigger architecture.</p>
-                        </li>
-                    </ol>
-                </div>
-            </div>
-        </section>
-
-        <section id="skills" class="ink-panel">
-            <h2 class="section-title"><span class="title-ja" lang="ja">技能</span>Skills</h2>
-            <div class="skills-grid">
-                <div class="skills-group">
-                    <h3 class="skills-heading">Engines</h3>
-                    <ul class="skills-list">
-                        <li class="skill-chip"><svg class="skill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"/></svg><span>Unity Engine</span></li>
-                        <li class="skill-chip"><svg class="skill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1012 12A12 12 0 0012 0zm0 23.52A11.52 11.52 0 1123.52 12 11.52 11.52 0 0112 23.52zm7.13-9.791c-.206.997-1.126 3.557-4.06 4.942l-1.179-1.325-1.988 2a7.338 7.338 0 01-5.804-2.978 2.859 2.859 0 00.65.123c.326.006.678-.114.678-.66v-5.394a.89.89 0 00-1.116-.89c-.92.212-1.656 2.509-1.656 2.509a7.304 7.304 0 012.528-5.597 7.408 7.408 0 013.73-1.721c-1.006.573-1.57 1.507-1.57 2.29 0 1.262.76 1.109.984.923v7.28a1.157 1.157 0 00.148.256 1.075 1.075 0 00.88.445c.76 0 1.747-.868 1.747-.868V9.172c0-.6-.452-1.324-.905-1.572 0 0 .838-.149 1.484.346a5.537 5.537 0 01.387-.425c1.508-1.48 2.929-1.902 4.112-2.112 0 0-2.151 1.69-2.151 3.96 0 1.687.043 5.801.043 5.801.799.771 1.986-.342 3.059-1.441Z"/></svg><span>Unreal Engine (Blueprints)</span></li>
-                        <li class="skill-chip"><svg class="skill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5598.683c-1.096.244-2.1812.5831-3.1983 1.0951.023.8981.081 1.7582.199 2.6323-.395.253-.81.47-1.178.766-.375.288-.7581.564-1.0971.9011-.6781-.448-1.3962-.869-2.1352-1.2411C1.3532 5.6934.608 6.6186 0 7.6546c.458.7411.936 1.4352 1.4521 2.0942h.014v6.3565c.012 0 .023 0 .035.003l3.8963.376c.204.02.364.184.378.3891l.12 1.7201 3.3994.242.234-1.587c.03-.206.207-.358.415-.358h4.1114c.208 0 .385.152.415.358l.234 1.587 3.3993-.242.12-1.72a.4196.4196 0 01.378-.3891l3.8954-.376c.012 0 .023-.003.035-.003v-.5071h.002V9.7498h.014c.516-.659.994-1.3531 1.4521-2.0942-.608-1.036-1.3541-1.9611-2.1512-2.8192-.739.372-1.4571.793-2.1352 1.2411-.339-.337-.721-.613-1.096-.901-.369-.296-.7841-.5131-1.1781-.7661.117-.8741.175-1.7342.199-2.6323-1.0171-.512-2.1012-.851-3.1983-1.095-.438.736-.838 1.533-1.1871 2.3121-.414-.069-.829-.094-1.2461-.099h-.016c-.417.005-.832.03-1.2461.099-.349-.779-.749-1.576-1.1881-2.3121l.001-.001zM6.4765 9.9889c1.2971 0 2.3492 1.0511 2.3492 2.3482s-1.052 2.3482-2.3492 2.3482c-1.296 0-2.3482-1.051-2.3482-2.3482 0-1.297 1.0511-2.3482 2.3482-2.3482zm11.049 0c1.296 0 2.3482 1.0511 2.3482 2.3482s-1.0511 2.3482-2.3482 2.3482-2.3492-1.051-2.3492-2.3482c0-1.297 1.051-2.3482 2.3492-2.3482zm-10.824.9301c-.861 0-1.559.698-1.559 1.5591s.698 1.5582 1.559 1.5582c.8611 0 1.5592-.698 1.5592-1.5582 0-.86-.697-1.559-1.5591-1.559zm10.598 0c-.8611 0-1.5582.698-1.5582 1.5591s.697 1.5582 1.5581 1.5582c.8611 0 1.5592-.698 1.5592-1.5582 0-.86-.697-1.559-1.5592-1.559zm-5.2985.453c.417 0 .757.308.757.6871v2.1622c0 .379-.339.687-.757.687s-.756-.308-.756-.687V12.059c0-.379.339-.687.756-.687zM1.4601 16.9464c.002.377.006.789.006.871 0 3.7014 4.6944 5.4795 10.5269 5.5005h.014c5.8325-.02 10.5259-1.7991 10.5259-5.5004 0-.084.005-.495.007-.871l-3.5023.338-.121 1.729a.421.421 0 01-.389.3901l-4.1814.296a.4203.4203 0 01-.415-.358l-.238-1.6141h-3.3863l-.238 1.6141a.4192.4192 0 01-.4451.357l-4.1513-.296c-.208-.015-.375-.181-.389-.389l-.12-1.7292-3.5044-.337z"/></svg><span>Godot</span></li>
-                    </ul>
-                </div>
-                <div class="skills-group">
-                    <h3 class="skills-heading">Programming Languages</h3>
-                    <ul class="skills-list">
-                        <li class="skill-chip"><svg class="skill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z"/></svg><span>C++</span></li>
-                        <li class="skill-chip"><svg class="skill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.194 7.543v8.913c0 1.103.588 2.122 1.544 2.674l7.718 4.456a3.086 3.086 0 0 0 3.088 0l7.718-4.456a3.087 3.087 0 0 0 1.544-2.674V7.543a3.084 3.084 0 0 0-1.544-2.673L13.544.414a3.086 3.086 0 0 0-3.088 0L2.738 4.87a3.085 3.085 0 0 0-1.544 2.673Zm5.403 2.914v3.087a.77.77 0 0 0 .772.772.773.773 0 0 0 .772-.772.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546 2.314 2.314 0 1 1-4.631 0v-3.087c0-.615.244-1.203.679-1.637a2.312 2.312 0 0 1 3.274 0c.434.434.678 1.023.678 1.637a.769.769 0 0 1-.226.545.767.767 0 0 1-1.091 0 .77.77 0 0 1-.226-.545.77.77 0 0 0-.772-.772.771.771 0 0 0-.772.772Zm12.35 3.087a.77.77 0 0 1-.772.772h-.772v.772a.773.773 0 0 1-1.544 0v-.772h-1.544v.772a.773.773 0 0 1-1.317.546.775.775 0 0 1-.226-.546v-.772H12a.771.771 0 1 1 0-1.544h.772v-1.543H12a.77.77 0 1 1 0-1.544h.772v-.772a.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546v.772h1.544v-.772a.773.773 0 0 1 1.544 0v.772h.772a.772.772 0 0 1 0 1.544h-.772v1.543h.772a.776.776 0 0 1 .772.772Zm-3.088-2.315h-1.544v1.543h1.544v-1.543Z"/></svg><span>C#</span></li>
-                        <li class="skill-chip"><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="10 13 8 15 10 17"/><polyline points="14 13 16 15 14 17"/></svg><span>GDScript</span></li>
-                    </ul>
-                </div>
-                <div class="skills-group">
-                    <h3 class="skills-heading">Tools</h3>
-                    <ul class="skills-list">
-                        <li class="skill-chip"><svg class="skill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.583.063a1.5 1.5 0 00-1.032.392 1.5 1.5 0 00-.001 0A.88.88 0 0016.5.5L8.528 9.316 3.875 5.5l-.407-.35a1 1 0 00-1.024-.154 1 1 0 00-.012.005l-1.817.75a1 1 0 00-.077.036 1 1 0 00-.047.028 1 1 0 00-.038.022 1 1 0 00-.048.034 1 1 0 00-.03.024 1 1 0 00-.044.036 1 1 0 00-.036.033 1 1 0 00-.032.035 1 1 0 00-.033.038 1 1 0 00-.035.044 1 1 0 00-.024.034 1 1 0 00-.032.05 1 1 0 00-.02.035 1 1 0 00-.024.05 1 1 0 00-.02.045 1 1 0 00-.016.044 1 1 0 00-.016.047 1 1 0 00-.015.055 1 1 0 00-.01.04 1 1 0 00-.008.054 1 1 0 00-.006.05A1 1 0 000 6.668v10.666a1 1 0 00.615.917l1.817.764a1 1 0 001.035-.164l.408-.35 4.653-3.815 7.973 8.815a1.5 1.5 0 00.072.065 1.5 1.5 0 00.057.05 1.5 1.5 0 00.058.042 1.5 1.5 0 00.063.044 1.5 1.5 0 00.065.038 1.5 1.5 0 00.065.036 1.5 1.5 0 00.068.031 1.5 1.5 0 00.07.03 1.5 1.5 0 00.073.025 1.5 1.5 0 00.066.02 1.5 1.5 0 00.08.02 1.5 1.5 0 00.068.014 1.5 1.5 0 00.075.01 1.5 1.5 0 00.075.008 1.5 1.5 0 00.073.003 1.5 1.5 0 00.077 0 1.5 1.5 0 00.078-.005 1.5 1.5 0 00.067-.007 1.5 1.5 0 00.087-.015 1.5 1.5 0 00.06-.012 1.5 1.5 0 00.08-.022 1.5 1.5 0 00.068-.02 1.5 1.5 0 00.07-.028 1.5 1.5 0 00.09-.037l4.944-2.377a1.5 1.5 0 00.476-.362 1.5 1.5 0 00.09-.112 1.5 1.5 0 00.004-.007 1.5 1.5 0 00.08-.125 1.5 1.5 0 00.062-.12 1.5 1.5 0 00.009-.017 1.5 1.5 0 00.04-.108 1.5 1.5 0 00.015-.037 1.5 1.5 0 00.03-.107 1.5 1.5 0 00.009-.037 1.5 1.5 0 00.017-.1 1.5 1.5 0 00.008-.05 1.5 1.5 0 00.006-.09 1.5 1.5 0 00.004-.08V3.942a1.5 1.5 0 000-.003 1.5 1.5 0 000-.032 1.5 1.5 0 00-.01-.15 1.5 1.5 0 00-.84-1.17L18.206.21a1.5 1.5 0 00-.622-.146zM18 6.92v10.163l-6.198-5.08zM3 8.574l3.099 3.427-3.1 3.426z"/></svg><span>Visual Studio</span></li>
-                        <li class="skill-chip"><svg class="skill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></svg><span>Visual Studio Code</span></li>
-                        <li class="skill-chip"><svg class="skill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></svg><span>Git</span></li>
-                        <li class="skill-chip"><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg><span>UI/UX Basics</span></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects-container" class="ink-panel">
-            <h2 class="section-title"><span class="title-ja" lang="ja">作品</span>Projects</h2>
-            <div class="tabs" role="tablist" aria-label="Project categories">
-                <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="Games" data-tab="Games">Games</button>
-                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="Systems" data-tab="Systems">Systems</button>
-                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="Mechanics" data-tab="Mechanics">Mechanics</button>
-            </div>
-
-            <div id="Games" class="tab-content active" role="tabpanel"></div>
-            <div id="Systems" class="tab-content" role="tabpanel" hidden></div>
-            <div id="Mechanics" class="tab-content" role="tabpanel" hidden></div>
-        </section>
-
-        <section id="contact" class="ink-panel contact-section">
-            <h2 class="section-title"><span class="title-ja" lang="ja">連絡</span>Contact Me</h2>
-            <div class="contact-links">
-                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=seshav619@gmail.com" class="btn" target="_blank" rel="noopener">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                    </svg>
-                    Open in Gmail
-                </a>
-                <a href="https://wa.me/918610413546" class="btn" target="_blank" rel="noopener">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 3.01 1 4.31L2 22l6.01-1c1.25.63 2.64 1 4.01 1 5.52 0 10-4.48 10-10S17.52 2 12 2z"></path>
-                    </svg>
-                    Message on WhatsApp
-                </a>
-                <a href="https://www.linkedin.com/in/seshavaraaj-y" class="btn" target="_blank" rel="noopener">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                        <rect x="2" y="9" width="4" height="12"></rect>
-                        <circle cx="4" cy="4" r="2"></circle>
-                    </svg>
-                    Visit LinkedIn
-                </a>
-                <a href="data/Seshavaraaj%20Y%20(Resume).pdf" class="btn" download>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    Download CV
-                </a>
-            </div>
-        </section>
+        <noscript>
+            <section class="ink-panel noscript">
+                <h1>Seshavaraaj Y</h1>
+                <p>Unity/C# game programmer. This portfolio needs JavaScript to show its projects.</p>
+                <p><a href="data/Seshavaraaj%20Y%20(Resume).pdf" download>Download my CV</a></p>
+            </section>
+        </noscript>
     </main>
-
-    <footer class="site-footer">
-        <span class="hanko hanko--small" aria-hidden="true">
-            <svg class="hanko__icon" viewBox="5 5 54 54" focusable="false">
-                <g filter="url(#ink-brush)" transform="translate(32 33.5) scale(0.88) translate(-32 -33.5)">
-                    <path class="hanko__body" d="M19 21 H45 C51 21 54 25 55.5 31 L57.6 41 C58.6 46 54.6 48.6 51 45.6 L45.4 40.4 H18.6 L13 45.6 C9.4 48.6 5.4 46 6.4 41 L8.5 31 C10 25 13 21 19 21 Z" />
-                    <path class="hanko__cut" d="M18.6 27.6 h3.2 v3.6 h3.6 v3.2 h-3.6 v3.6 h-3.2 v-3.6 h-3.6 v-3.2 h3.6 Z" />
-                    <circle class="hanko__cut" cx="43.6" cy="29.6" r="2.4" />
-                    <circle class="hanko__cut" cx="48.4" cy="34.6" r="2.4" />
-                </g>
-            </svg>
-        </span>
-        <p>&copy; <span data-current-year>2026</span> Seshavaraaj Y</p>
-    </footer>
 
     <script type="module" src="js/main.js"></script>
 </body>

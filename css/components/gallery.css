@@ -1,0 +1,149 @@
+/* ========================================
+   Gallery: featured screenshot letterboxed over a blurred copy of itself,
+   and a strip of thumbnails. Markup: js/components/gallery.js
+   ======================================== */
+
+.gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.gallery__featured {
+    position: relative;
+    flex: none;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    /* Leave room for the thumbnails and the start of the description */
+    max-height: 50vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper-deep);
+    border-radius: 4px;
+}
+
+/* Loading: a spinning enso */
+.gallery__featured.is-loading::after {
+    content: "";
+    position: absolute;
+    z-index: 5;
+    width: 54px;
+    height: 54px;
+    background: var(--ink);
+    -webkit-mask: var(--brush-enso) center / 100% 100% no-repeat;
+    mask: var(--brush-enso) center / 100% 100% no-repeat;
+    animation: inkSpin 1s linear infinite;
+}
+
+.gallery__backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(24px) brightness(0.55) saturate(0.8);
+    transform: scale(1.1);
+    transition: opacity 0.3s ease;
+}
+
+.gallery__image {
+    position: relative;
+    z-index: 2;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: opacity 0.3s ease;
+}
+
+.gallery__featured.is-loading .gallery__backdrop,
+.gallery__featured.is-loading .gallery__image {
+    opacity: 0;
+}
+
+.gallery__thumbs {
+    display: flex;
+    flex: none;
+    gap: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 6px 2px 8px;
+    scroll-behavior: smooth;
+}
+
+.gallery__thumb {
+    position: relative;
+    flex: 0 0 auto;
+    width: 118px;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--paper-deep);
+    opacity: 0.6;
+    border-radius: 4px;
+    transition: opacity 0.3s ease, transform 0.3s var(--ease-brush);
+}
+
+.gallery__thumb::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--thumb-bg);
+    background-size: cover;
+    background-position: center;
+    filter: blur(8px) brightness(0.55);
+    transform: scale(1.1);
+}
+
+.gallery__thumb img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Vermilion bar under the active thumbnail */
+.gallery__thumb::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    left: 8%;
+    right: 8%;
+    bottom: 4px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.4s var(--ease-brush);
+}
+
+.gallery__thumb:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.gallery__thumb.is-active {
+    opacity: 1;
+}
+
+.gallery__thumb.is-active::after {
+    clip-path: inset(0 0 0 0);
+}
+
+@media (max-width: 768px) {
+    .gallery__thumb {
+        width: 92px;
+    }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+    .gallery__featured {
+        aspect-ratio: 21 / 9;
+    }
+}

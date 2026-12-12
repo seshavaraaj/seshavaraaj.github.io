@@ -1,0 +1,79 @@
+/* ========================================
+   Timeline: a vertical brush line with red ink drops at each entry
+   ======================================== */
+
+/* Vertical brush line with ink drops: a hand-painted timeline */
+.timeline {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 30px;
+    display: grid;
+    gap: var(--spacing-lg);
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 0;
+    width: 7px;
+    background: var(--ink);
+    opacity: 0.55;
+    -webkit-mask: var(--brush-vline) center / 100% 100% no-repeat;
+    mask: var(--brush-vline) center / 100% 100% no-repeat;
+}
+
+.timeline__item {
+    position: relative;
+}
+
+.timeline__item::before {
+    content: "";
+    position: absolute;
+    left: -32px;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    background: var(--accent);
+    -webkit-mask: var(--brush-dot) center / 100% 100% no-repeat;
+    mask: var(--brush-dot) center / 100% 100% no-repeat;
+}
+
+.timeline__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px var(--spacing-sm);
+}
+
+.timeline__title {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.timeline__time {
+    font-size: var(--font-size-sm);
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+.timeline__org {
+    margin: 4px 0 6px;
+    font-style: italic;
+    color: var(--ink-muted);
+}
+
+.timeline__desc {
+    margin: 0;
+    color: var(--ink-soft);
+    line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+    .timeline__time {
+        white-space: normal;
+    }
+}

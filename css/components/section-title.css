@@ -1,0 +1,49 @@
+/* ========================================
+   Section title: heading with a small vertical Japanese label and a
+   vermilion swash painted under it when its panel scrolls into view.
+   Markup: js/components/section.js
+   ======================================== */
+
+.section-title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: fit-content;
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: 10px;
+}
+
+/* Small vertical Japanese label beside each heading */
+.section-title__ja {
+    writing-mode: vertical-rl;
+    font-size: 0.42em;
+    letter-spacing: 0.15em;
+    line-height: 1;
+    color: var(--accent);
+    padding: 2px 0;
+    border-right: 2px solid var(--accent);
+    padding-right: 6px;
+}
+
+/* Vermilion brush swash painted under the heading when it scrolls into view */
+.section-title::after {
+    content: "";
+    position: absolute;
+    left: -8px;
+    right: -18px;
+    bottom: -4px;
+    height: 16px;
+    z-index: -1;
+    background: var(--accent);
+    opacity: 0.85;
+    -webkit-mask: var(--brush-swash) center / 100% 100% no-repeat;
+    mask: var(--brush-swash) center / 100% 100% no-repeat;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1s var(--ease-brush) 0.35s;
+}
+
+.is-visible .section-title::after {
+    clip-path: inset(0 0 0 0);
+}
