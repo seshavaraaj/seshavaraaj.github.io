@@ -9,7 +9,7 @@ import {
 } from '../../js/modules/brushStroke.js';
 
 /* Horizontal stroke written left to right, ending in dry-brush kasure. */
-function swash({ w, h, body, bristles, seed }) {
+function swash({ w, h, body, bristles, seed, dryStart = 0.32, depletion = 0.8 }) {
     const y = h / 2;
     return stroke({
         center: lineCenter({ x0: h * 0.45, y0: y + h * 0.04, x1: w - h * 0.3, y1: y - h * 0.06, bow: -h * 0.06, wobble: h * 0.03, seed }),
@@ -19,8 +19,8 @@ function swash({ w, h, body, bristles, seed }) {
         tuftSize: [2, 4],
         ink: 1,
         edgeInk: 0.42,
-        depletion: 0.8,
-        dryStart: 0.32,
+        depletion,
+        dryStart,
         speed: t => 0.6 + 0.8 * t,
         threshold: 0.34,
         tuftNoise: 0.1,
@@ -67,15 +67,15 @@ function vline({ w, h, seed }) {
 /* Wide, wet, pressed stroke behind buttons and chips: solid where text sits. */
 function blob({ w, h, seed }) {
     return stroke({
-        center: lineCenter({ x0: 14, y0: h / 2 + 1, x1: w - 10, y1: h / 2 - 1, bow: -1.5, wobble: 0.8, seed }),
-        width: widthProfile({ body: h * 0.74, knot: 1.08, knotAt: 0.04, knotLength: 0.3, sag: 0.03, end: 'kasure', endLength: 0.2, endWidth: 0.92, seed }),
+        center: lineCenter({ x0: 7, y0: h / 2 + 1, x1: w - 4, y1: h / 2 - 1, bow: -1.5, wobble: 0.8, seed }),
+        width: widthProfile({ body: h * 0.74, knot: 1.08, knotAt: 0.04, knotLength: 0.3, sag: 0.03, end: 'kasure', endLength: 0.12, endWidth: 0.92, seed }),
         samples: 140,
         bristles: 30,
         tuftSize: [3, 6],
         ink: 1,
         edgeInk: 0.5,
-        depletion: 1.1,
-        dryStart: 0.72,
+        depletion: 1.7,
+        dryStart: 0.85,
         speed: t => 0.5 + t,
         threshold: 0.3,
         tuftNoise: 0.08,
@@ -257,7 +257,7 @@ const SEAL = stamp({ x: 5, y: 5, w: 54, h: 54, radius: 7, voids: 0.12, seed: 4 }
 
 export const assets = {
     'swash.svg': () => wrap('0 0 480 20', swash({ w: 480, h: 20, body: 10.5, bristles: 12, seed: 11 }), { stretch: true }),
-    'swash-short.svg': () => wrap('0 0 120 12', swash({ w: 120, h: 12, body: 6.6, bristles: 7, seed: 5 }), { stretch: true }),
+    'swash-short.svg': () => wrap('0 0 120 12', swash({ w: 120, h: 12, body: 6.6, bristles: 7, seed: 5, dryStart: 0.55, depletion: 1.15 }), { stretch: true }),
     'vline.svg': () => wrap('0 0 10 700', vline({ w: 10, h: 700, seed: 3 }), { stretch: true }),
     'blob.svg': () => wrap('0 0 220 64', blob({ w: 220, h: 64, seed: 8 }), { stretch: true }),
     'frame.svg': () => wrap('0 0 300 225', frame({ w: 300, h: 225, seed: 2 }), { stretch: true }),
@@ -284,7 +284,7 @@ export const assets = {
 /* Strokes whose bristle coverage the build reports (rule checks). */
 export const coverageChecks = {
     'swash.svg': () => swash({ w: 480, h: 20, body: 10.5, bristles: 12, seed: 11 }),
-    'swash-short.svg': () => swash({ w: 120, h: 12, body: 6.6, bristles: 7, seed: 5 }),
+    'swash-short.svg': () => swash({ w: 120, h: 12, body: 6.6, bristles: 7, seed: 5, dryStart: 0.55, depletion: 1.15 }),
     'vline.svg': () => vline({ w: 10, h: 700, seed: 3 }),
     'blob.svg': () => blob({ w: 220, h: 64, seed: 8 }),
     'enso.svg': () => enso({ seed: 12 }),

@@ -24,7 +24,8 @@
 .btn::before {
     content: "";
     position: absolute;
-    inset: 0 -4px;
+    /* Extra room on the right: the dry, frayed tail sits past the last letter */
+    inset: 0 -14px 0 -6px;
     z-index: -1;
     background: var(--ink);
     -webkit-mask: var(--brush-blob) center / 100% 100% no-repeat;
@@ -58,7 +59,7 @@
 }
 
 .btn-ghost::before {
-    inset: auto -4px 4px;
+    inset: auto -14px 4px -4px;
     height: 12px;
     background: var(--accent);
     opacity: 0.8;
