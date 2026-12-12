@@ -28,30 +28,37 @@
     letter-spacing: 0.02em;
 }
 
-/* Hanko: the red name seal */
+/* Hanko: the red seal logo (brush gamepad, inline SVG so it follows the theme's red) */
 .hanko {
-    display: inline-grid;
-    place-items: center;
+    display: inline-block;
     width: 44px;
     height: 44px;
     flex-shrink: 0;
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 1.05rem;
-    letter-spacing: 0.04em;
-    color: #fbf3e6;
     background: var(--accent);
-    border-radius: 6px 8px 5px 9px;
-    transform: rotate(-4deg);
-    box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 4.5px #fbf3e6;
     -webkit-mask: var(--brush-frame) center / 100% 100% no-repeat;
     mask: var(--brush-frame) center / 100% 100% no-repeat;
+    transition: background-color var(--theme-fade);
+}
+
+.hanko__icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.hanko__body {
+    fill: #fbf3e6;
+}
+
+/* D-pad and buttons are cut out in the seal colour */
+.hanko__cut {
+    fill: var(--accent);
+    transition: fill var(--theme-fade);
 }
 
 .hanko--small {
     width: 32px;
     height: 32px;
-    font-size: 0.78rem;
 }
 
 .site-nav ul {
