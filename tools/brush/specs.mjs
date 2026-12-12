@@ -64,30 +64,54 @@ function vline({ w, h, seed }) {
     });
 }
 
-/* Wide, wet, pressed stroke behind buttons and chips: solid where text sits. */
-function blob({ w, h, seed }) {
+/*
+ * Broad horizontal stroke (一) behind buttons and chips, cut into three pieces:
+ * the entry knot and the dry tail keep their proportions at any width, and
+ * only the plain, wet middle stretches. Same anatomy as the swash: angled
+ * pressed knot, straight body, ink running dry at the exit (kasure).
+ */
+const BROAD = { L: 600, H: 64, head: 46, tail: 74 };
+function broad({ seed }) {
+    const { L, H, tail } = BROAD;
+    const dryFrom = (L - tail + 8) / L;
+    // A fully pressed broad brush lands as one blunt, rounded, slanted end;
+    // a separate knot swell only shows as lumps at this thickness.
+    const body = H * 0.64;
+    const width = widthProfile({ body, knot: 1.0, entry: 1.0, knotAt: 0.012, knotLength: 0.2, sag: 0.05, end: 'kasure', endLength: tail / L, endWidth: 0.9, wobble: 0.008, seed });
     return stroke({
-        center: lineCenter({ x0: 19, y0: h / 2 + 1, x1: w - 4, y1: h / 2 - 1, bow: -1.5, wobble: 0.8, seed }),
-        width: widthProfile({ body: h * 0.74, knot: 1.08, knotAt: 0.04, knotLength: 0.3, sag: 0.03, end: 'kasure', endLength: 0.12, endWidth: 0.92, seed }),
-        samples: 140,
+        center: lineCenter({ x0: 19, y0: H / 2 + 0.5, x1: L - 5, y1: H / 2 - 1.5, seed }),
+        width,
+        samples: 300,
         bristles: 30,
         tuftSize: [3, 6],
-        ink: 1,
-        edgeInk: 0.5,
-        depletion: 1.7,
-        dryStart: 0.85,
-        speed: t => 0.5 + t,
-        threshold: 0.3,
-        tuftNoise: 0.08,
+        edgeInk: 0.45,
+        depletion: 1.35,
+        dryStart: dryFrom,
+        threshold: 0.32,
+        tuftNoise: 0.09,
+        tuftFreq: 24,
         hairNoise: 0.05,
+        hairFreq: 50,
         grain: 0.04,
         grainScale: 1.2,
-        wander: 0.3,
-        head: { length: 0.1, slant: 0.4, round: 0.4 },
+        wander: 0.2,
+        wanderFreq: 12,
+        tolerance: 0.3,
+        head: { length: 0.05, slant: 0.5, round: 0.42 },
         strays: 1,
-        strayRange: [0.8, 1],
+        strayRange: [dryFrom + 0.02, 1],
         seed
     });
+}
+
+function broadPieces(seed) {
+    const { L, H, head, tail } = BROAD;
+    const body = broad({ seed }).toPaths();
+    return {
+        head: svgDocument({ viewBox: `0 0 ${head} ${H}`, body, stretch: true }),
+        body: svgDocument({ viewBox: `${head} 0 ${L - head - tail} ${H}`, body, stretch: true }),
+        tail: svgDocument({ viewBox: `${L - tail} 0 ${tail} ${H}`, body, stretch: true })
+    };
 }
 
 /*
@@ -259,7 +283,14 @@ export const assets = {
     'swash.svg': () => wrap('0 0 480 20', swash({ w: 480, h: 20, body: 10.5, bristles: 12, seed: 11 }), { stretch: true }),
     'swash-short.svg': () => wrap('0 0 120 12', swash({ w: 120, h: 12, body: 6.6, bristles: 7, seed: 5, dryStart: 0.55, depletion: 1.15 }), { stretch: true }),
     'vline.svg': () => wrap('0 0 10 700', vline({ w: 10, h: 700, seed: 3 }), { stretch: true }),
-    'blob.svg': () => wrap('0 0 220 64', blob({ w: 220, h: 64, seed: 8 }), { stretch: true }),
+    ...(() => {
+        const parts = broadPieces(8);
+        return {
+            'blob-head.svg': () => parts.head,
+            'blob-body.svg': () => parts.body,
+            'blob-tail.svg': () => parts.tail
+        };
+    })(),
     'frame.svg': () => wrap('0 0 300 225', frame({ w: 300, h: 225, seed: 2 }), { stretch: true }),
     'track.svg': () => wrap('0 0 68 34', trackLoop({ w: 68, h: 34, seed: 4 }), { stretch: true }),
     'dot.svg': () => wrap('0 0 40 40', blot({ cx: 20, cy: 20, r: 12.5, wobble: 0.09, fingers: 40, fingerLength: 0.09, rim: 0.1, alpha: { body: 0.93, rim: 1 }, droplets: 2, dropletSpread: [1.2, 1.45], seed: 8 })),
@@ -286,7 +317,7 @@ export const coverageChecks = {
     'swash.svg': () => swash({ w: 480, h: 20, body: 10.5, bristles: 12, seed: 11 }),
     'swash-short.svg': () => swash({ w: 120, h: 12, body: 6.6, bristles: 7, seed: 5, dryStart: 0.55, depletion: 1.15 }),
     'vline.svg': () => vline({ w: 10, h: 700, seed: 3 }),
-    'blob.svg': () => blob({ w: 220, h: 64, seed: 8 }),
+    'blob (broad).svg': () => broad({ seed: 8 }),
     'enso.svg': () => enso({ seed: 12 }),
     'track.svg': () => trackLoop({ w: 68, h: 34, seed: 4 })
 };

@@ -25,11 +25,22 @@
     content: "";
     position: absolute;
     /* Extra room on the right: the dry, frayed tail sits past the last letter */
-    inset: 0 -14px 0 -14px;
+    inset: 0 -14px 0 -10px;
     z-index: -1;
     background: var(--ink);
-    -webkit-mask: var(--brush-blob) center / 100% 100% no-repeat;
-    mask: var(--brush-blob) center / 100% 100% no-repeat;
+    --broad-head: 2.35em;
+    --broad-tail: 3.6em;
+    /* Three-piece broad stroke: the knot (head) and the dry tail keep their
+       shape at any label length; only the plain wet middle stretches.
+       Cap widths are the piece proportions (head 0.72, tail 1.16 x height). */
+    -webkit-mask:
+        var(--brush-broad-head) 0 50% / var(--broad-head) 100% no-repeat,
+        var(--brush-broad-tail) 100% 50% / var(--broad-tail) 100% no-repeat,
+        var(--brush-broad-body) calc(var(--broad-head) - 1px) 50% / calc(100% - var(--broad-head) - var(--broad-tail) + 2px) 100% no-repeat;
+    mask:
+        var(--brush-broad-head) 0 50% / var(--broad-head) 100% no-repeat,
+        var(--brush-broad-tail) 100% 50% / var(--broad-tail) 100% no-repeat,
+        var(--brush-broad-body) calc(var(--broad-head) - 1px) 50% / calc(100% - var(--broad-head) - var(--broad-tail) + 2px) 100% no-repeat;
     transition: background-color 0.3s ease, transform 0.4s var(--ease-brush);
 }
 

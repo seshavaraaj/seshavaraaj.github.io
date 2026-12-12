@@ -32,7 +32,10 @@
     --brush-seal: url('/assets/brush/seal.svg');
     --brush-track: url('/assets/brush/track.svg');
     --brush-enso: url('/assets/brush/enso.svg');
-    --brush-blob: url('/assets/brush/blob.svg');
+    /* Broad stroke behind buttons and chips, in three pieces: see button.css */
+    --brush-broad-head: url('/assets/brush/blob-head.svg');
+    --brush-broad-body: url('/assets/brush/blob-body.svg');
+    --brush-broad-tail: url('/assets/brush/blob-tail.svg');
     --brush-frame: url('/assets/brush/frame.svg');
     --brush-dot: url('/assets/brush/dot.svg');
     --brush-vline: url('/assets/brush/vline.svg');

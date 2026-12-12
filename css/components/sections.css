@@ -189,11 +189,20 @@ html:not(.js) .section-title::after {
     content: "";
     position: absolute;
     /* Extra room on the right: the dry, frayed tail sits past the label */
-    inset: 0 -9px 0 -11px;
+    inset: 0 -9px 0 -8px;
     z-index: -1;
     background: var(--ink-faint);
-    -webkit-mask: var(--brush-blob) center / 100% 100% no-repeat;
-    mask: var(--brush-blob) center / 100% 100% no-repeat;
+    /* Piece proportions as in button.css, for a ~36px chip */
+    --broad-head: 1.5em;
+    --broad-tail: 2.2em;
+    -webkit-mask:
+        var(--brush-broad-head) 0 50% / var(--broad-head) 100% no-repeat,
+        var(--brush-broad-tail) 100% 50% / var(--broad-tail) 100% no-repeat,
+        var(--brush-broad-body) calc(var(--broad-head) - 1px) 50% / calc(100% - var(--broad-head) - var(--broad-tail) + 2px) 100% no-repeat;
+    mask:
+        var(--brush-broad-head) 0 50% / var(--broad-head) 100% no-repeat,
+        var(--brush-broad-tail) 100% 50% / var(--broad-tail) 100% no-repeat,
+        var(--brush-broad-body) calc(var(--broad-head) - 1px) 50% / calc(100% - var(--broad-head) - var(--broad-tail) + 2px) 100% no-repeat;
 }
 
 @media (max-width: 900px) {

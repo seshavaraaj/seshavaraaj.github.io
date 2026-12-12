@@ -260,7 +260,7 @@ export function stroke(spec) {
         wander = 0.3,
         wanderFreq = 4,
         minRun = 3,
-        fuse = 1.15,
+        fuse = 1.45,
         hair = 0.6,
         clump = 0.55,
         head = { length: 0.1, slant: 0.55, round: 0.42 },
@@ -392,7 +392,9 @@ export function stroke(spec) {
             const W = widths[j];
             const spacing = W / B;
             const w = wet[i][j];
-            let hw = (spacing / 2) * b.thick * (hair + (fuse + 0.3 - hair) * w);
+            // Wet hairs always overlap their neighbours (wet ink has no gaps);
+            // only drying hairs show their own thickness.
+            let hw = (spacing / 2) * lerp(hair * b.thick, fuse + 0.3, w);
             // Bristle tips are pointed: taper each run end over ~2.5 spacings
             // (only briefly at the very head, which the solid knot covers).
             const taperLen = Math.max(1, (2.5 * spacing) / step);
@@ -420,10 +422,10 @@ export function stroke(spec) {
 
     // Solid head knot (kihitsu): pooled ink, never dry
     if (head) {
-        layers.add(alpha.head, capPolygon(frames, widths, n, head, false));
+        layers.add(alpha.head, capPolygon(frames, widths, n, { shrink: 1 + 0.8 / B, ...head }, false));
         if (bleed > 0) addBleed(frames, widths, n, head, bleed, rand, layers);
     }
-    if (tailCap) layers.add(alpha.head, capPolygon(frames, widths, n, tailCap, true));
+    if (tailCap) layers.add(alpha.head, capPolygon(frames, widths, n, { shrink: 1 + 0.8 / B, ...tailCap }, true));
 
     // Stray hairs that leave the body where the brush is dry
     for (let k = 0; k < strays; k++) {
@@ -489,9 +491,14 @@ function capPolygon(frames, widths, n, { length = 0.1, slant = 0.55, round = 0.4
     }
     const plus = [];
     const minus = [];
+    // The slant moves each cap corner along the stroke; start that side's
+    // outline past its corner, or the outline folds back into a little foot.
+    const s0 = frames[idx[0]].s;
+    const skip = sign => Math.max(0, slant * sign * (w0 / 2));
     for (let k = 0; k <= J; k++) {
-        plus.push(side(k, 1));
-        minus.push(side(k, -1));
+        const along = Math.abs(frames[idx[k]].s - s0);
+        if (along >= skip(1) || k === J) plus.push(side(k, 1));
+        if (along >= skip(-1) || k === J) minus.push(side(k, -1));
     }
     // minus side inward to outward, cap from -n to +n, plus side outward to inward
     return polygonPath([...minus.reverse(), ...cap, ...plus]);
