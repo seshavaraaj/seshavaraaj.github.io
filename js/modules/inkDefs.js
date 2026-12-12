@@ -4,6 +4,9 @@
  *
  * CSS filter references must point at an element in the same document, so the
  * filters cannot live in an external .svg file (Chrome ignores those).
+ *
+ * feDisplacementMap moves whole pixels without anti-aliasing, so each one is
+ * followed by a small feGaussianBlur to smooth the stair-stepped edges.
  */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -12,10 +15,12 @@ const FILTERS = `
     <filter id="ink-rough" x="-3%" y="-3%" width="106%" height="106%">
         <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="warp"/>
         <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+        <feGaussianBlur stdDeviation="0.6"/>
     </filter>
     <filter id="ink-brush" x="-10%" y="-10%" width="120%" height="120%">
         <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="9" result="warp"/>
         <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+        <feGaussianBlur stdDeviation="0.35"/>
     </filter>
     <filter id="ink-wash" x="-2%" y="-10%" width="104%" height="120%">
         <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="2" result="warp"/>

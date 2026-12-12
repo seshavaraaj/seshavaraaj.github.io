@@ -6,6 +6,8 @@
       <feComposite in="SourceGraphic" in2="gaps" operator="in" result="dryInk"/>
       <feTurbulence type="turbulence" baseFrequency="0.1 0.03" numOctaves="2" seed="6" result="warp"/>
       <feDisplacementMap in="dryInk" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+      <!-- displacement output is aliased: soften the stair-stepped edge -->
+      <feGaussianBlur stdDeviation="0.25 1"/>
     </filter>
     <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1">
       <stop offset="0" stop-opacity="1"/>
