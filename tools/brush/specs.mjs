@@ -67,7 +67,7 @@ function vline({ w, h, seed }) {
 /* Wide, wet, pressed stroke behind buttons and chips: solid where text sits. */
 function blob({ w, h, seed }) {
     return stroke({
-        center: lineCenter({ x0: 7, y0: h / 2 + 1, x1: w - 4, y1: h / 2 - 1, bow: -1.5, wobble: 0.8, seed }),
+        center: lineCenter({ x0: 19, y0: h / 2 + 1, x1: w - 4, y1: h / 2 - 1, bow: -1.5, wobble: 0.8, seed }),
         width: widthProfile({ body: h * 0.74, knot: 1.08, knotAt: 0.04, knotLength: 0.3, sag: 0.03, end: 'kasure', endLength: 0.12, endWidth: 0.92, seed }),
         samples: 140,
         bristles: 30,
@@ -83,7 +83,7 @@ function blob({ w, h, seed }) {
         grain: 0.04,
         grainScale: 1.2,
         wander: 0.3,
-        head: { length: 0.08, slant: 0.5, round: 0.28 },
+        head: { length: 0.1, slant: 0.4, round: 0.4 },
         strays: 1,
         strayRange: [0.8, 1],
         seed

@@ -161,7 +161,7 @@ html:not(.js) .section-title::after {
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--spacing-sm) 18px;
+    gap: var(--spacing-sm) 22px;
 }
 
 /* Each skill sits on a pale ink wash, like a word brushed onto paper */
@@ -189,7 +189,7 @@ html:not(.js) .section-title::after {
     content: "";
     position: absolute;
     /* Extra room on the right: the dry, frayed tail sits past the label */
-    inset: 0 -10px 0 -5px;
+    inset: 0 -9px 0 -11px;
     z-index: -1;
     background: var(--ink-faint);
     -webkit-mask: var(--brush-blob) center / 100% 100% no-repeat;

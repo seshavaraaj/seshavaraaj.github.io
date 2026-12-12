@@ -25,7 +25,7 @@
     content: "";
     position: absolute;
     /* Extra room on the right: the dry, frayed tail sits past the last letter */
-    inset: 0 -14px 0 -6px;
+    inset: 0 -14px 0 -14px;
     z-index: -1;
     background: var(--ink);
     -webkit-mask: var(--brush-blob) center / 100% 100% no-repeat;
