@@ -35,8 +35,8 @@
     height: 44px;
     flex-shrink: 0;
     background: var(--accent);
-    -webkit-mask: var(--brush-frame) center / 100% 100% no-repeat;
-    mask: var(--brush-frame) center / 100% 100% no-repeat;
+    -webkit-mask: var(--brush-seal) center / 100% 100% no-repeat;
+    mask: var(--brush-seal) center / 100% 100% no-repeat;
     transition: background-color var(--theme-fade);
 }
 
@@ -91,8 +91,8 @@
     bottom: 0;
     height: 10px;
     background: var(--accent);
-    -webkit-mask: var(--brush-swash) center / 100% 100% no-repeat;
-    mask: var(--brush-swash) center / 100% 100% no-repeat;
+    -webkit-mask: var(--brush-swash-short) center / 100% 100% no-repeat;
+    mask: var(--brush-swash-short) center / 100% 100% no-repeat;
     clip-path: inset(0 100% 0 0);
     transition: clip-path 0.45s var(--ease-brush);
 }

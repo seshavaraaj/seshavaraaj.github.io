@@ -1,6 +1,7 @@
 /**
- * Injects the shared SVG filters (used from CSS as `filter: url(#ink-rough)`)
- * and the fixed ink-wash mountain backdrop.
+ * Injects the shared SVG filters (#ink-brush for the logo gamepad, #ink-wash
+ * for the mountains) and the fixed ink-wash mountain backdrop.
+ * Brush strokes themselves are generated SVG assets (tools/brush/build.mjs).
  *
  * CSS filter references must point at an element in the same document, so the
  * filters cannot live in an external .svg file (Chrome ignores those).
@@ -9,14 +10,11 @@
  * followed by a small feGaussianBlur to smooth the stair-stepped edges.
  */
 
+import { mulberry32 } from './brushStroke.js';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const FILTERS = `
-    <filter id="ink-rough" x="-3%" y="-3%" width="106%" height="106%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="warp"/>
-        <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G"/>
-        <feGaussianBlur stdDeviation="0.6"/>
-    </filter>
     <filter id="ink-brush" x="-10%" y="-10%" width="120%" height="120%">
         <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="9" result="warp"/>
         <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
@@ -36,17 +34,6 @@ const FILTERS = `
         <rect width="1" height="1" fill="url(#mist)"/>
     </mask>
 `;
-
-/** Small deterministic PRNG so the mountains look the same on every visit. */
-function mulberry32(seed) {
-    return function () {
-        seed |= 0;
-        seed = (seed + 0x6D2B79F5) | 0;
-        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-}
 
 /**
  * Builds a ridge line by midpoint displacement and returns a closed path
@@ -111,7 +98,7 @@ function buildBackdrop() {
 }
 
 export function injectInkDefs({ backdrop = true } = {}) {
-    if (document.getElementById('ink-rough')) return;
+    if (document.getElementById('ink-brush')) return;
 
     const defs = document.createElementNS(SVG_NS, 'svg');
     defs.setAttribute('class', 'ink-defs');

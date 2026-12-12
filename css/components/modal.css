@@ -47,11 +47,19 @@
     background-color: var(--paper);
     background-image: var(--grain);
     background-size: 260px 260px;
-    border: solid var(--ink-border);
-    border-width: 2px 3px 2.5px 1.5px;
     border-radius: 6px 14px 5px 12px / 12px 5px 14px 6px;
     box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45);
-    filter: url(#ink-rough);
+}
+
+.modal-content::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--ink-border);
+    -webkit-mask: var(--brush-border);
+    mask: var(--brush-border);
 }
 
 .modal-overlay.active .modal-content {
@@ -146,10 +154,9 @@
     z-index: 5;
     width: 54px;
     height: 54px;
-    border-radius: 50%;
-    border: 5px solid var(--ink);
-    border-right-color: transparent;
-    filter: url(#ink-rough);
+    background: var(--ink);
+    -webkit-mask: var(--brush-enso) center / 100% 100% no-repeat;
+    mask: var(--brush-enso) center / 100% 100% no-repeat;
     animation: inkSpin 1s linear infinite;
 }
 
@@ -233,8 +240,8 @@
     bottom: 4px;
     height: 7px;
     background: var(--accent);
-    -webkit-mask: var(--brush-swash) center / 100% 100% no-repeat;
-    mask: var(--brush-swash) center / 100% 100% no-repeat;
+    -webkit-mask: var(--brush-swash-short) center / 100% 100% no-repeat;
+    mask: var(--brush-swash-short) center / 100% 100% no-repeat;
     clip-path: inset(0 100% 0 0);
     transition: clip-path 0.4s var(--ease-brush);
 }

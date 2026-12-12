@@ -62,8 +62,8 @@
     height: 12px;
     background: var(--accent);
     opacity: 0.8;
-    -webkit-mask-image: var(--brush-swash);
-    mask-image: var(--brush-swash);
+    -webkit-mask-image: var(--brush-swash-short);
+    mask-image: var(--brush-swash-short);
 }
 
 .btn-ghost:hover,

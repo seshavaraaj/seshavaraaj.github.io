@@ -31,11 +31,18 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    border: solid var(--ink-border);
-    border-width: 2px 2.5px 2px 1.5px;
     border-radius: 40px 36px 42px 34px;
     background: var(--surface);
-    filter: url(#ink-rough);
+}
+
+.theme-toggle__track::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--ink-border);
+    -webkit-mask: var(--brush-track) center / 100% 100% no-repeat;
+    mask: var(--brush-track) center / 100% 100% no-repeat;
 }
 
 .theme-toggle__label {

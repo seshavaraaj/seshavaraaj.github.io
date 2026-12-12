@@ -68,16 +68,16 @@
 }
 
 .enso-ink {
-    fill: var(--ink);
-    transition: fill var(--theme-fade);
+    color: var(--ink);
+    transition: color var(--theme-fade);
 }
 
 .enso-sun {
-    fill: var(--accent);
+    color: var(--accent);
     opacity: 0.92;
     transform-origin: 236px 176px;
     animation: sunRise 1.6s var(--ease-brush) 0.2s both;
-    transition: fill var(--theme-fade);
+    transition: color var(--theme-fade);
 }
 
 .enso-draw {

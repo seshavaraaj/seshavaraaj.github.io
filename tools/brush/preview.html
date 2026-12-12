@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <title>Brush asset preview</title>
+    <style>
+        body { margin: 0; font: 13px/1.4 system-ui, sans-serif; background: #f2ebdd; color: #1c1a17; }
+        .sheet { display: grid; grid-template-columns: 1fr 1fr; }
+        .theme { padding: 20px; }
+        .theme.dark { background: #141311; color: #ece3d1; }
+        .row { display: flex; align-items: center; gap: 24px; margin: 0 0 18px; flex-wrap: wrap; }
+        .row > b { width: 110px; font-weight: 600; }
+        .m { background: currentColor; mask-repeat: no-repeat; mask-position: center; mask-size: 100% 100%;
+             -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; -webkit-mask-size: 100% 100%; }
+        .accent { color: #b8322a; }
+        .dark .accent { color: #e0573f; }
+        .zoom { image-rendering: auto; }
+        .panel { position: relative; width: 520px; height: 180px; }
+        .sheet.bottom-first .row:not(.keep) { display: none; }
+        .panel::after { content: ""; position: absolute; inset: -4px; background: currentColor; opacity: .72; mask: var(--brush-border); -webkit-mask: var(--brush-border); }
+        img.full { display: block; }
+    </style>
+    <style id="border-var"></style>
+</head>
+<body>
+<div class="sheet">
+    <div class="theme light"></div>
+    <div class="theme dark"></div>
+</div>
+<script>
+    // Same layers as --brush-border in css/variables.css, with paths relative to this page
+    const B = '../../assets/brush/';
+    const side = (n, h, b, t) => [`url('${B}border-${n}-head.svg') ${h} no-repeat`, `url('${B}border-${n}-body.svg') ${b} no-repeat`, `url('${B}border-${n}-tail.svg') ${t} no-repeat`];
+    document.getElementById('border-var').textContent = `:root{--brush-border:${[
+        ...side('h1', '0 0 / 24px 8px', '24px 0 / calc(100% - 104px) 8px', '100% 0 / 80px 8px'),
+        ...side('h2', '0 100% / 24px 8px', '24px 100% / calc(100% - 104px) 8px', '100% 100% / 80px 8px'),
+        ...side('v1', '0 0 / 8px 24px', '0 24px / 8px calc(100% - 104px)', '0 100% / 8px 80px'),
+        ...side('v2', '100% 0 / 8px 24px', '100% 24px / 8px calc(100% - 104px)', '100% 100% / 8px 80px')
+    ].join(',')}}`;
+    const rows = [
+        ['swash', 'swash.svg', [[420, 16], [1300, 52]], true],
+        ['swash-short', 'swash-short.svg', [[90, 10], [480, 48]], true],
+        ['blob', 'blob.svg', [[160, 48], [480, 144]], false],
+        ['vline', 'vline.svg', [[7, 500], [28, 700]], false],
+        ['dot', 'dot.svg', [[18, 18], [160, 160]], true],
+        ['track', 'track.svg', [[68, 34], [272, 136]], false],
+        ['seal', 'seal.svg', [[44, 44], [176, 176]], true],
+        ['frame', 'frame.svg', [[240, 180]], false],
+        ['splat', 'splat.svg', [[220, 220]], false],
+        ['sun', 'sun.svg', [[200, 200]], true],
+        ['enso', 'enso.svg', [[420, 420]], false]
+    ];
+    document.querySelectorAll('.theme').forEach(col => {
+        rows.forEach(([label, file, sizes, accent]) => {
+            const row = document.createElement('div');
+            row.className = 'row';
+            row.innerHTML = `<b>${label}</b>`;
+            sizes.forEach(([w, h]) => {
+                const el = document.createElement('div');
+                el.className = 'm' + (accent ? ' accent' : '');
+                el.style.width = w + 'px';
+                el.style.height = h + 'px';
+                el.style.maskImage = el.style.webkitMaskImage = `url('../../assets/brush/${file}')`;
+                row.append(el);
+            });
+            col.append(row);
+        });
+        const p = document.createElement('div');
+        p.className = 'row';
+        p.innerHTML = '<b>panel border</b><div class="panel"></div>';
+        col.append(p);
+    });
+</script>
+</body>
+</html>
