@@ -96,7 +96,16 @@
         ]
       }
     ],
-    "systems": [],
+    "systems": [
+      {
+        "id": "console-engine",
+        "title": "Console Engine",
+        "description": "An experimental C/C++ game engine that renders in real time to the terminal using ASCII and Unicode characters. Built solo around a lightweight, modular game loop with input handling.",
+        "link": "",
+        "thumbnail": "",
+        "images": []
+      }
+    ],
     "mechanics": []
   }
 }

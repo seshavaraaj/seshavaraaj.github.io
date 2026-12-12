@@ -141,6 +141,60 @@ html:not(.js) .section-title::after {
     }
 }
 
+/* ---------- Skills ---------- */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-lg) clamp(24px, 4vw, 48px);
+}
+
+.skills-heading {
+    font-size: var(--font-size-lg);
+    color: var(--ink-soft);
+    margin-bottom: var(--spacing-md);
+}
+
+.skills-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm) var(--spacing-sm);
+}
+
+/* Each skill sits on a pale ink wash, like a word brushed onto paper */
+.skill-chip {
+    position: relative;
+    isolation: isolate;
+    padding: 6px 16px;
+    color: var(--ink);
+    line-height: 1.4;
+}
+
+.skill-chip::before {
+    content: "";
+    position: absolute;
+    inset: 0 -4px;
+    z-index: -1;
+    background: var(--ink-faint);
+    -webkit-mask: var(--brush-blob) center / 100% 100% no-repeat;
+    mask: var(--brush-blob) center / 100% 100% no-repeat;
+}
+
+@media (max-width: 900px) {
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* ---------- Contact ---------- */
 
 .contact-links {

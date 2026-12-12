@@ -100,7 +100,8 @@ export class ProjectModal {
         this.modalTitle.textContent = project.title;
         this.modal.querySelector('.modal-body').scrollTop = 0;
         this.modalDescription.textContent = project.description;
-        
+        this.visitBtn.hidden = !project.link || project.link === '#';
+
         if (images.length > 0) {
             this.setupGallery(images, project.title);
         } else {
