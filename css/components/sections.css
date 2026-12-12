@@ -168,9 +168,21 @@ html:not(.js) .section-title::after {
 .skill-chip {
     position: relative;
     isolation: isolate;
-    padding: 6px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px 6px 12px;
     color: var(--ink);
     line-height: 1.4;
+}
+
+/* Monochrome icon in soft ink, left of the label */
+.skill-icon {
+    flex: none;
+    width: 1.05em;
+    height: 1.05em;
+    color: var(--ink-soft);
+    opacity: 0.85;
 }
 
 .skill-chip::before {
