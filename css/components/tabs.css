@@ -12,11 +12,13 @@
 
 .tabs__tab {
     position: relative;
+    min-height: var(--target-min);
     padding: 6px 6px 10px;
     background: none;
     border: 0;
     cursor: pointer;
     font-family: var(--font-display);
+    font-weight: 700;
     font-size: 1.25rem;
     color: var(--ink-muted);
     transition: color 0.25s ease;
@@ -37,8 +39,10 @@
     transition: clip-path 0.5s var(--ease-brush);
 }
 
-.tabs__tab:hover {
-    color: var(--ink-soft);
+@media (hover: hover) {
+    .tabs__tab:hover {
+        color: var(--ink-soft);
+    }
 }
 
 .tabs__tab[aria-selected="true"] {
@@ -57,8 +61,8 @@
     outline-offset: 8px;
 }
 
-/* Phones: all category labels on one line */
-@media (max-width: 480px) {
+/* Narrow panel: all category labels on one line */
+@container (width < 26rem) {
     .tabs__list {
         gap: 4px 10px;
     }

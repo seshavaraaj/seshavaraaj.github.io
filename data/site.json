@@ -18,9 +18,9 @@
         "href": "#projects"
       },
       {
-        "label": "Download CV",
+        "label": "View CV",
         "kind": "cv",
-        "style": "ghost"
+        "icon": "eye"
       }
     ]
   },
@@ -71,9 +71,9 @@
       "icon": "linkedin"
     },
     {
-      "label": "Download CV",
+      "label": "View CV",
       "kind": "cv",
-      "icon": "download"
+      "icon": "eye"
     }
   ]
 }

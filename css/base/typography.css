@@ -6,7 +6,7 @@ h1,
 h2,
 h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 700;
     line-height: 1.2;
     color: var(--ink);
     margin: 0 0 var(--spacing-sm);

@@ -9,6 +9,7 @@
     --track-h: 34px;
     --knob: 24px;
     flex-shrink: 0;
+    min-height: var(--target-min);
     padding: 4px;
     background: none;
     border: 0;
@@ -49,7 +50,8 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    font-family: var(--font-display);
+    font-family: var(--font-body);
+    font-weight: 500;
     font-size: 0.82rem;
     line-height: 1;
     color: var(--ink-muted);
@@ -83,17 +85,19 @@
     transition: transform 0.55s var(--ease-brush), background-color 0.4s ease;
 }
 
-.theme-toggle:hover .theme-toggle__knob {
-    transform: scale(1.08);
-}
-
 [data-theme="dark"] .theme-toggle__knob {
     background: var(--ink);
     transform: translateX(calc(var(--track-w) - var(--knob) - 10px));
 }
 
-[data-theme="dark"] .theme-toggle:hover .theme-toggle__knob {
-    transform: translateX(calc(var(--track-w) - var(--knob) - 10px)) scale(1.08);
+@media (hover: hover) {
+    .theme-toggle:hover .theme-toggle__knob {
+        transform: scale(1.08);
+    }
+
+    [data-theme="dark"] .theme-toggle:hover .theme-toggle__knob {
+        transform: translateX(calc(var(--track-w) - var(--knob) - 10px)) scale(1.08);
+    }
 }
 
 [data-theme="dark"] .theme-toggle__knob::after {

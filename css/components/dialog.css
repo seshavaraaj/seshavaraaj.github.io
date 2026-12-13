@@ -9,10 +9,15 @@
     inset: 0;
     width: 100%;
     max-width: none;
-    height: 100%;
+    /* The visible viewport: tracks the mobile toolbar as it shows and hides */
+    height: 100dvh;
     max-height: none;
     margin: 0;
-    padding: 20px;
+    padding:
+        max(20px, env(safe-area-inset-top, 0px))
+        max(20px, env(safe-area-inset-right, 0px))
+        max(20px, env(safe-area-inset-bottom, 0px))
+        max(20px, env(safe-area-inset-left, 0px));
     border: 0;
     color: inherit;
     background: var(--backdrop);
@@ -101,8 +106,8 @@
 .dialog__close {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: max(40px, var(--target-min));
+    height: max(40px, var(--target-min));
     flex-shrink: 0;
     padding: 0;
     border: 0;
@@ -114,10 +119,16 @@
     transition: color 0.2s ease, transform 0.3s var(--ease-brush);
 }
 
-.dialog__close:hover,
 .dialog__close:focus-visible {
     color: var(--accent);
     transform: rotate(90deg);
+}
+
+@media (hover: hover) {
+    .dialog__close:hover {
+        color: var(--accent);
+        transform: rotate(90deg);
+    }
 }
 
 .dialog__body {
@@ -138,14 +149,18 @@
     display: flex;
     justify-content: flex-end;
     flex-wrap: wrap;
-    gap: var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-md) var(--spacing-lg);
     padding: 16px 34px 26px;
 }
 
 /* Phones: a near full-screen sheet */
-@media (max-width: 768px) {
+@media (width < 48em) {
     .dialog {
-        padding: 8px;
+        padding:
+            max(8px, env(safe-area-inset-top, 0px))
+            max(8px, env(safe-area-inset-right, 0px))
+            max(8px, env(safe-area-inset-bottom, 0px))
+            max(8px, env(safe-area-inset-left, 0px));
     }
 
     .dialog__panel {
@@ -164,5 +179,22 @@
         justify-content: space-between;
         /* Extra room on the right for the dry tail of the button stroke */
         padding: 12px 34px 18px 24px;
+    }
+}
+
+/* Landscape phones: every pixel of height goes to the content */
+@media (orientation: landscape) and (max-height: 30em) {
+    .dialog__header {
+        padding-top: 10px;
+        padding-bottom: 4px;
+    }
+
+    .dialog__title {
+        font-size: var(--font-size-lg);
+    }
+
+    .dialog__footer {
+        padding-top: 8px;
+        padding-bottom: 10px;
     }
 }

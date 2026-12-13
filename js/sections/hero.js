@@ -1,5 +1,5 @@
 import { el, svgEl } from '../core/dom.js';
-import { assetUrl } from '../core/paths.js';
+import { CV_HASH } from '../core/router.js';
 import { linkButton } from '../components/button.js';
 import { createTypewriter } from '../components/typewriter.js';
 
@@ -8,12 +8,13 @@ export function renderHero(site) {
     const { hero } = site;
     const actions = hero.actions.map(action => linkButton({
         label: action.label,
-        href: action.kind === 'cv' ? assetUrl(site.cv) : action.href,
-        download: action.kind === 'cv',
+        href: action.kind === 'cv' ? CV_HASH : action.href,
+        icon: action.icon,
         ghost: action.style === 'ghost'
     }));
 
-    return el('section', { className: 'hero', attrs: { id: 'top', 'aria-label': 'About me' } },
+    // No id="top" here: with no such element, #top scrolls to the page start (header included)
+    return el('section', { className: 'hero', attrs: { 'aria-label': 'About me' } },
         el('div', { className: 'hero__text' },
             el('p', { className: 'hero__kicker' },
                 el('span', { className: 'hero__kicker-ja', attrs: { lang: 'ja' }, text: hero.kicker.ja }),

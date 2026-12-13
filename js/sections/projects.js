@@ -1,5 +1,5 @@
 import { el } from '../core/dom.js';
-import { assetUrl } from '../core/paths.js';
+import { imageUrl } from '../core/paths.js';
 import { projectHash } from '../core/router.js';
 import { groupByCategory, coverImage } from '../core/projects.js';
 import { createTabs } from '../components/tabs.js';
@@ -26,7 +26,7 @@ function projectCard(project) {
     return el('a', {
         className: 'project-card',
         attrs: { href: projectHash(project.id), 'aria-label': `${project.title}: open project details` },
-        style: cover ? { 'background-image': `url('${assetUrl(cover)}')` } : {}
+        style: cover ? { 'background-image': `url('${imageUrl(cover)}')` } : {}
     },
         el('span', { className: 'project-card__details', attrs: { 'aria-hidden': 'true' } },
             el('span', { className: 'project-card__title', text: project.title }),

@@ -5,10 +5,11 @@
 .contact__links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--spacing-md);
+    gap: var(--spacing-md) var(--spacing-lg);
 }
 
-@media (max-width: 560px) {
+/* Narrow panel: one full-width button per row */
+@container (width < 30rem) {
     .contact__links .btn {
         width: 100%;
         justify-content: center;

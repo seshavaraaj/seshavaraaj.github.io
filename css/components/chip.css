@@ -10,7 +10,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 16px 6px 12px;
+    padding: 6px 25px 6px 20px;
     color: var(--ink);
     line-height: 1.4;
 }
@@ -27,8 +27,8 @@
 .chip::before {
     content: "";
     position: absolute;
-    /* Extra room on the right: the dry, frayed tail sits past the label */
-    inset: 0 -9px 0 -8px;
+    /* Stroke fills the box; the extra right padding holds the dry, frayed tail */
+    inset: 0;
     z-index: -1;
     background: var(--ink-faint);
     /* Piece proportions as in button.css, for a ~36px chip */

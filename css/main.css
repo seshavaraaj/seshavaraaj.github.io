@@ -1,6 +1,6 @@
 /* ========================================
    Stylesheet entry. Sumi-e (Japanese ink brush) theme, light + dark.
-   Order matters: tokens, then base, then reusable components, then page sections.
+   Order matters: tokens, then base, then reusable components, then features, then page sections.
    Each file keeps its own media queries.
    ======================================== */
 
@@ -30,6 +30,10 @@
 @import './components/project-card.css';
 @import './components/gallery.css';
 @import './components/dialog.css';
+@import './components/pdf-pages.css';
+
+/* Features (compose components) */
+@import './features/cv-viewer.css';
 
 /* Page sections */
 @import './sections/header.css';

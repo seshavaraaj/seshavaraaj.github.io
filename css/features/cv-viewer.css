@@ -1,0 +1,41 @@
+/* ========================================
+   CV viewer: the dialog made wider and taller to read a page at a
+   comfortable size. Pages: css/components/pdf-pages.css
+   Markup and behaviour: js/features/cvViewer.js
+   ======================================== */
+
+.dialog--cv .dialog__panel {
+    max-width: 960px;
+    height: 100%;
+}
+
+/* A deeper paper tone behind the white pages, so each sheet stands out */
+.dialog--cv .dialog__body {
+    margin: 0 18px;
+    padding: 18px 16px 10px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--paper-deep) 70%, transparent);
+}
+
+@media (width < 48em) {
+    .dialog--cv .dialog__body {
+        margin: 0 10px;
+        padding: 10px 8px 6px;
+    }
+
+    .dialog--cv .pdf-pages {
+        gap: var(--spacing-md);
+    }
+}
+
+/* Small phones: both buttons cannot share a row. The × in the header still
+   closes, so the footer keeps only the download, centred. */
+@media (width < 30em) {
+    .dialog--cv .dialog__footer {
+        justify-content: center;
+    }
+
+    .dialog--cv .dialog__footer .btn--ghost {
+        display: none;
+    }
+}

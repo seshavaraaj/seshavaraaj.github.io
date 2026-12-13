@@ -4,6 +4,7 @@
    ======================================== */
 
 .gallery {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -16,7 +17,7 @@
     width: 100%;
     aspect-ratio: 16 / 9;
     /* Leave room for the thumbnails and the start of the description */
-    max-height: 50vh;
+    max-height: 50dvh;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -71,12 +72,16 @@
     overflow-y: hidden;
     padding: 6px 2px 8px;
     scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
 }
 
 .gallery__thumb {
     position: relative;
     flex: 0 0 auto;
     width: 118px;
+    min-height: var(--target-min);
+    scroll-snap-align: start;
     aspect-ratio: 16 / 9;
     padding: 0;
     border: 0;
@@ -123,9 +128,11 @@
     transition: clip-path 0.4s var(--ease-brush);
 }
 
-.gallery__thumb:hover {
-    opacity: 0.9;
-    transform: translateY(-2px);
+@media (hover: hover) {
+    .gallery__thumb:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+    }
 }
 
 .gallery__thumb.is-active {
@@ -136,13 +143,14 @@
     clip-path: inset(0 0 0 0);
 }
 
-@media (max-width: 768px) {
+@container (width < 40rem) {
     .gallery__thumb {
         width: 92px;
     }
 }
 
-@media (max-height: 600px) and (orientation: landscape) {
+/* Landscape phones: a flatter frame leaves room for the thumbnails */
+@media (orientation: landscape) and (max-height: 37.5em) {
     .gallery__featured {
         aspect-ratio: 21 / 9;
     }

@@ -10,7 +10,10 @@
 
 html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    /* clip, not hidden: hidden makes a scroll container and breaks position: sticky */
+    overflow-x: clip;
+    /* Room for the scrollbar is kept, so the dialog's scroll lock does not shift the page */
+    scrollbar-gutter: stable;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
 }
@@ -22,16 +25,14 @@ html.is-scroll-locked {
 
 body {
     margin: 0;
-    min-height: 100vh;
+    /* svh: the smallest viewport, so the page never starts taller than the screen */
+    min-height: 100svh;
     font-family: var(--font-body);
     font-size: var(--font-size-base);
     line-height: 1.75;
     color: var(--ink);
     background-color: var(--paper);
-    /* Soft vignette like the darker edge of handmade paper */
-    background-image: radial-gradient(ellipse at 50% 30%, transparent 45%, var(--paper-deep) 120%);
-    background-attachment: fixed;
-    overflow-x: hidden;
+    overflow-x: clip;
     transition: background-color var(--theme-fade), color var(--theme-fade);
 }
 

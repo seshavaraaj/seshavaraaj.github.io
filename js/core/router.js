@@ -1,13 +1,24 @@
 /**
  * Hash routes for things that open over the page.
  *   #/projects/<id>   project viewer
+ *   #/cv              CV viewer
  * Plain section anchors (#projects, #contact) are not routes: they scroll as usual.
  */
 
 const PROJECT_ROUTE = /^#\/projects\/([^/]+)$/;
+const SECTION_ANCHOR = /^#[\w-]+$/;
 
-/** @returns {{ name: 'project', id: string } | null} */
+/** Link target of every "View CV" button. */
+export const CV_HASH = '#/cv';
+
+/** True for a plain section anchor such as #projects (not a route, not empty). */
+export function isSectionHash(hash) {
+    return SECTION_ANCHOR.test(hash || '');
+}
+
+/** @returns {{ name: 'project', id: string } | { name: 'cv' } | null} */
 export function parseRoute(hash) {
+    if (hash === CV_HASH) return { name: 'cv' };
     const match = PROJECT_ROUTE.exec(hash || '');
     return match ? { name: 'project', id: decodeURIComponent(match[1]) } : null;
 }

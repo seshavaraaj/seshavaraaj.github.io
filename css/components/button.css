@@ -8,7 +8,7 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 14px 30px;
+    padding: 14px 44px 14px 40px;
     border: 0;
     background: none;
     color: var(--paper);
@@ -18,15 +18,17 @@
     letter-spacing: 0.02em;
     text-decoration: none;
     cursor: pointer;
-    transition: color 0.3s ease, transform 0.3s var(--ease-brush);
+    /* The stroke itself shows the press (:active), so no grey tap box */
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.3s ease;
 }
 
 .btn::before,
 .btn::after {
     content: "";
     position: absolute;
-    /* Extra room on the right: the dry, frayed tail sits past the last letter */
-    inset: 0 -14px 0 -10px;
+    /* Stroke fills the box; the extra right padding holds the dry, frayed tail */
+    inset: 0;
     z-index: -1;
     background: var(--ink);
     --broad-head: 2.35em;
@@ -45,28 +47,77 @@
         var(--brush-broad-body) calc(var(--broad-head) - 1px) 50% / calc(100% - var(--broad-head) - var(--broad-tail) + 2px) 100% no-repeat;
 }
 
-/* Red stroke: same brush shape, painted over the ink from left to right on hover */
+/* Red stroke: same brush shape, painted over the ink from left to right on hover.
+   The button never moves: the stroke stays flat on the paper, only the paint changes.
+   The clip's leading edge is ragged (bristle tips), offset by the same pixel jitter
+   in both states so the polygon interpolates and the edge keeps its shape as it travels. */
 .btn::after {
     background: var(--accent);
-    clip-path: inset(0 100% 0 0);
-    /* Leaving: the red lifts off quicker than it went on */
-    transition: clip-path 0.3s ease;
+    opacity: 0;
+    clip-path: polygon(
+        0 0,
+        calc(0% - 5px) 0,
+        calc(0% - 11px) 14%,
+        calc(0% - 3px) 28%,
+        calc(0% - 9px) 43%,
+        calc(0% - 2px) 57%,
+        calc(0% - 10px) 71%,
+        calc(0% - 4px) 86%,
+        calc(0% - 8px) 100%,
+        0 100%
+    );
+    /* Leaving: the red fades where it lies (ink lifting), then the clip resets unseen;
+       it never wipes back the way it came */
+    transition: opacity 0.35s ease, clip-path 0s linear 0.35s, filter 0.15s ease;
 }
 
-.btn:hover,
+/* Painted: the clip's ragged edge has travelled past the right end */
+.btn {
+    --red-painted: polygon(
+        0 0,
+        calc(100% + 9px) 0,
+        calc(100% + 3px) 14%,
+        calc(100% + 11px) 28%,
+        calc(100% + 5px) 43%,
+        calc(100% + 12px) 57%,
+        calc(100% + 4px) 71%,
+        calc(100% + 10px) 86%,
+        calc(100% + 6px) 100%,
+        0 100%
+    );
+}
+
 .btn:focus-visible {
     color: var(--accent-ink);
-    transform: translateY(-2px);
 }
 
-.btn:hover::after,
 .btn:focus-visible::after {
-    clip-path: inset(0 0 0 0);
-    transition: clip-path 0.55s var(--ease-brush);
+    opacity: 1;
+    clip-path: var(--red-painted);
+    /* Fast start, slow finish: the brush drags to a stop at the tail */
+    transition: opacity 0s, clip-path 0.55s var(--ease-brush), filter 0.15s ease;
 }
 
-.btn:active {
-    transform: translateY(0) scale(0.98);
+/* Touch screens skip the hover paint: a tap would leave it stuck on */
+@media (hover: hover) {
+    .btn:hover {
+        color: var(--accent-ink);
+    }
+
+    .btn:hover::after {
+        opacity: 1;
+        clip-path: var(--red-painted);
+        transition: opacity 0s, clip-path 0.55s var(--ease-brush), filter 0.15s ease;
+    }
+}
+
+/* Press: the ink soaks in a little darker instead of the button moving.
+   On touch, the press is the only time the red shows; it lifts with the finger. */
+.btn:active::after {
+    opacity: 1;
+    clip-path: var(--red-painted);
+    filter: brightness(0.9);
+    transition: opacity 0s, clip-path 0.35s var(--ease-brush), filter 0.15s ease;
 }
 
 .btn svg {
@@ -79,27 +130,61 @@
 }
 
 .btn--ghost {
+    padding: 14px 44px 14px 34px;
     color: var(--ink);
 }
 
 .btn--ghost::before {
-    inset: auto -14px 4px -4px;
+    inset: auto 0 4px 0;
     height: 12px;
     background: var(--accent);
     opacity: 0.8;
     /* Full shorthand: mask-image alone would inherit the base's head-sized layer */
     -webkit-mask: var(--brush-swash-short) center / 100% 100% no-repeat;
     mask: var(--brush-swash-short) center / 100% 100% no-repeat;
-    transition: opacity 0.3s ease, transform 0.4s var(--ease-brush);
+    /* At rest no swash; hover brushes it out from the head to the tail.
+       Leaving: it fades where it lies, then the clip resets unseen (as .btn::after) */
+    opacity: 0;
+    clip-path: polygon(
+        0 0,
+        calc(0% - 2px) 0,
+        calc(0% - 6px) 35%,
+        calc(0% - 1px) 65%,
+        calc(0% - 5px) 100%,
+        0 100%
+    );
+    transition: opacity 0.3s ease, clip-path 0s linear 0.3s;
 }
 
-.btn--ghost:hover,
+.btn--ghost {
+    --swash-painted: polygon(
+        0 0,
+        calc(100% + 6px) 0,
+        calc(100% + 2px) 35%,
+        calc(100% + 7px) 65%,
+        calc(100% + 3px) 100%,
+        0 100%
+    );
+}
+
 .btn--ghost:focus-visible {
     color: var(--ink);
 }
 
-.btn--ghost:hover::before,
 .btn--ghost:focus-visible::before {
     opacity: 1;
-    transform: scaleY(1.3);
+    clip-path: var(--swash-painted);
+    transition: opacity 0s, clip-path 0.45s var(--ease-brush);
+}
+
+@media (hover: hover) {
+    .btn--ghost:hover {
+        color: var(--ink);
+    }
+
+    .btn--ghost:hover::before {
+        opacity: 1;
+        clip-path: var(--swash-painted);
+        transition: opacity 0s, clip-path 0.45s var(--ease-brush);
+    }
 }

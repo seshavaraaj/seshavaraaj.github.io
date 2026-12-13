@@ -1,6 +1,6 @@
 import { config } from '../config.js';
 import { el } from '../core/dom.js';
-import { assetUrl } from '../core/paths.js';
+import { imageUrl } from '../core/paths.js';
 
 /**
  * Screenshot gallery: one featured image (letterboxed over a blurred copy of
@@ -18,7 +18,7 @@ export function createGallery(images, title) {
     const backdrop = el('img', { className: 'gallery__backdrop', attrs: { alt: '', 'aria-hidden': 'true' } });
     const image = el('img', {
         className: 'gallery__image',
-        attrs: { alt: '' },
+        attrs: { alt: '', decoding: 'async' },
         on: {
             load: () => featured.classList.remove('is-loading'),
             error: () => featured.classList.remove('is-loading')
@@ -29,9 +29,9 @@ export function createGallery(images, title) {
     const thumbs = images.map((path, index) => el('button', {
         className: 'gallery__thumb',
         attrs: { type: 'button', 'aria-label': `Show screenshot ${index + 1} of ${images.length}` },
-        style: { '--thumb-bg': `url('${assetUrl(path)}')` },
+        style: { '--thumb-bg': `url('${imageUrl(path, 'thumb')}')` },
         on: { click: () => show(index) }
-    }, el('img', { attrs: { src: assetUrl(path), alt: '', loading: 'lazy', decoding: 'async' } })));
+    }, el('img', { attrs: { src: imageUrl(path, 'thumb'), alt: '', loading: 'lazy', decoding: 'async' } })));
 
     const strip = el('div', { className: 'gallery__thumbs' }, thumbs);
     if (images.length < 2) strip.hidden = true;
@@ -41,7 +41,7 @@ export function createGallery(images, title) {
         if (next === current) return;
         current = next;
 
-        const url = assetUrl(images[current]);
+        const url = imageUrl(images[current]);
         featured.classList.add('is-loading');
         backdrop.src = url;
         image.src = url;

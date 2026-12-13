@@ -4,11 +4,13 @@
  *
  * Verifies the shape of each file, that ids are unique, that every project
  * category and section exists, that every icon is in assets/icons.svg, and
- * that every image and the CV exist on disk. Exits 1 on any problem.
+ * that every image (and its WebP copies, see tools/images/build.py) and the
+ * CV exist on disk. Exits 1 on any problem.
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { imagePath, IMAGE_SIZES } from '../js/core/paths.js';
 
 /** Section ids js/main.js knows how to render. Keep in step with SECTION_RENDERERS. */
 export const KNOWN_SECTIONS = ['projects', 'experience', 'skills', 'contact'];
@@ -76,8 +78,18 @@ export function validateContent({ site, experience, skills, projects }, { fileEx
         need(categoryIds.has(project.category), `${where}: category "${project.category}" is not in "categories"`);
         need(isText(project.title), `${where}: "title" is required`);
         need(isText(project.description), `${where}: "description" is required`);
-        if (project.thumbnail) checkFile(project.thumbnail, where);
-        for (const image of project.images ?? []) checkFile(image, where);
+        for (const image of [project.thumbnail, ...(project.images ?? [])].filter(Boolean)) {
+            if (!fileExists(image)) {
+                checkFile(image, where);
+                continue;
+            }
+            // The site shows the WebP copies; tools/images/build.py writes them
+            for (const size of Object.keys(IMAGE_SIZES)) {
+                const copy = imagePath(image, size);
+                need(copy === image || fileExists(copy),
+                    `${where}: ${copy} is missing, run: python tools/images/build.py`);
+            }
+        }
     }
 
     return problems;

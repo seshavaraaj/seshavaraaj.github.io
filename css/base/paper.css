@@ -2,6 +2,17 @@
    The page ground: paper grain and ink-wash mountains
    ======================================== */
 
+/* Soft vignette like the darker edge of handmade paper. A fixed layer, not
+   background-attachment: fixed, which iOS Safari ignores. */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+    background-image: radial-gradient(ellipse at 50% 30%, transparent 45%, var(--paper-deep) 120%);
+}
+
 /* Paper grain over the whole page, under the content */
 body::before {
     content: "";
@@ -18,7 +29,8 @@ body::before {
 .ink-backdrop {
     position: fixed;
     inset: auto 0 0 0;
-    height: min(46vh, 420px);
+    /* lvh: a fixed backdrop keeps its size while the mobile toolbar shows and hides */
+    height: min(46lvh, 420px);
     z-index: -2;
     pointer-events: none;
 }

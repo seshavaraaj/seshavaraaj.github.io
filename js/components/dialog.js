@@ -1,6 +1,9 @@
 import { config } from '../config.js';
 import { el } from '../core/dom.js';
 
+/** Each dialog gets its own title id, so aria-labelledby stays unique. */
+let dialogCount = 0;
+
 /**
  * Modal dialog on a native <dialog> (showModal makes the page behind inert,
  * Esc closes it). Adds: fade/scale in and out, page scroll lock, closing on a
@@ -12,9 +15,11 @@ import { el } from '../core/dom.js';
  *        Called when the user asks to close (Esc, close button, outside click).
  *        Defaults to closing straight away; the project viewer uses it to
  *        leave its route first.
+ * @param {string} [options.className]   extra class on the <dialog>, e.g. a size modifier
  */
-export function createDialog({ onRequestClose } = {}) {
-    const title = el('h2', { className: 'dialog__title', attrs: { id: 'dialog-title' } });
+export function createDialog({ onRequestClose, className } = {}) {
+    const titleId = `dialog-title-${++dialogCount}`;
+    const title = el('h2', { className: 'dialog__title', attrs: { id: titleId } });
     const body = el('div', { className: 'dialog__body' });
     const footer = el('div', { className: 'dialog__footer' });
     const requestClose = () => (onRequestClose ? onRequestClose('user') : api.close());
@@ -34,8 +39,8 @@ export function createDialog({ onRequestClose } = {}) {
     );
 
     const dialog = el('dialog', {
-        className: 'dialog',
-        attrs: { 'aria-labelledby': 'dialog-title' },
+        className: className ? `dialog ${className}` : 'dialog',
+        attrs: { 'aria-labelledby': titleId },
         on: {
             cancel: e => { e.preventDefault(); requestClose(); },
             click: e => { if (e.target === dialog) requestClose(); }

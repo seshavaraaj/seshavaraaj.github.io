@@ -1,16 +1,32 @@
 /* ========================================
    Scroll reveal: ink soaks into the paper.
    Classes added by js/components/reveal.js
+   .reveal         the element itself settles in (project cards)
+   .reveal--inner  the panel, its paper, border and title stay put; only its
+                   other children settle in. Children holding project cards
+                   are skipped: the cards settle themselves, so fades never stack.
+   Content starts softly faded, never invisible, so no section reads as empty.
    ======================================== */
-.reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    filter: blur(4px);
-    transition: opacity 0.9s ease, transform 0.9s var(--ease-brush), filter 0.9s ease;
+.reveal,
+.reveal--inner > :not(.section-title):not(:has(.project-card)) {
+    opacity: 0.35;
+    transform: translateY(12px);
+    filter: blur(2px);
+    transition: opacity 0.5s ease, transform 0.5s var(--ease-brush), filter 0.5s ease;
 }
 
-.reveal.is-visible {
+.reveal.is-visible,
+.reveal--inner.is-visible > :not(.section-title):not(:has(.project-card)) {
     opacity: 1;
     transform: none;
     filter: none;
+}
+
+@media print {
+    .reveal,
+    .reveal--inner > * {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+    }
 }

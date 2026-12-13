@@ -5,12 +5,16 @@ import { el } from '../core/dom.js';
  * Types and deletes each phrase in turn, with a blinking brush caret
  * (css/components/typewriter.css). Pauses while the tab is hidden.
  * Screen readers get the full list once instead of the letter-by-letter churn.
+ * Every phrase is also rendered invisibly in the same grid cell, so the box
+ * always fits the longest one and the layout does not shift while typing.
  * @param {string[]} phrases
  */
 export function createTypewriter(phrases, timing = config.typewriter) {
-    const typed = el('span', { className: 'typewriter', attrs: { 'aria-hidden': 'true' } });
-    const node = el('span', {},
+    const hidden = { 'aria-hidden': 'true' };
+    const typed = el('span', { className: 'typewriter__text', attrs: hidden });
+    const node = el('span', { className: 'typewriter' },
         el('span', { className: 'visually-hidden', text: phrases.join(', ') }),
+        ...phrases.map((text) => el('span', { className: 'typewriter__sizer', attrs: hidden, text })),
         typed
     );
     if (phrases.length === 0) return node;

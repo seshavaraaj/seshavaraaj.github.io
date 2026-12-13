@@ -3,12 +3,21 @@
    Two themes: light (washi paper + sumi ink) and dark (night ink + pale ink).
    The theme is chosen by data-theme on <html>, set by js/theme-boot.js before
    first paint and by js/core/theme.js afterwards.
+
+   Responsive rules (checked by tests/css-mobile.test.mjs):
+   - Components respond to their container: @container, not @media width.
+   - Viewport @media width queries only for page-level layout (header, hero,
+     dialog), and only at 30em, 48em or 56em, so they follow the user's font size.
+   - Hover effects live inside @media (hover: hover): taps must not leave them stuck.
+     :focus-visible stays outside, so keyboards always see them.
+   - Heights use svh / lvh / dvh, not vh (mobile toolbars resize the viewport).
+   - Interactive targets are at least --target-min (24px, 44px on touch).
    ======================================== */
 
 :root {
     /* Typography */
-    --font-display: 'Yuji Boku', 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
-    --font-body: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, 'Times New Roman', serif;
+    --font-display: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+    --font-body: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Segoe UI', system-ui, sans-serif;
     --font-size-base: 1.0625rem;
     --font-size-sm: 0.9rem;
     --font-size-lg: 1.25rem;
@@ -23,6 +32,12 @@
     --spacing-xl: clamp(48px, 8vw, 96px);
     --page-max: 1180px;
     --page-pad: clamp(16px, 4vw, 40px);
+    /* Page padding that also clears notches and rounded corners (viewport-fit=cover) */
+    --page-pad-left: max(var(--page-pad), env(safe-area-inset-left, 0px));
+    --page-pad-right: max(var(--page-pad), env(safe-area-inset-right, 0px));
+
+    /* Smallest hit area for a control (WCAG 2.2 2.5.8; 2.5.5 on touch) */
+    --target-min: 24px;
 
     /* Motion */
     --ease-brush: cubic-bezier(0.65, 0, 0.25, 1);
@@ -32,6 +47,13 @@
     --overlay-accent: #e0573f;
     --overlay-cta: #f08a74;
     --overlay-text-soft: rgba(244, 236, 221, 0.86);
+}
+
+/* A fingertip is less precise than a mouse pointer */
+@media (pointer: coarse) {
+    :root {
+        --target-min: 44px;
+    }
 }
 
 /* ---------- Light: washi paper, sumi ink, vermilion seal ---------- */

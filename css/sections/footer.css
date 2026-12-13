@@ -7,7 +7,11 @@
     align-items: center;
     justify-content: center;
     gap: 12px;
-    padding: var(--spacing-lg) var(--page-pad) var(--spacing-xl);
+    padding:
+        var(--spacing-lg)
+        var(--page-pad-right)
+        calc(var(--spacing-xl) + env(safe-area-inset-bottom, 0px))
+        var(--page-pad-left);
     color: var(--ink-muted);
     font-size: var(--font-size-sm);
 }

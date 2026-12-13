@@ -39,12 +39,20 @@ All text, links and projects live in `data/`. Edit the JSON, run the check, then
 
 `category` must be one of the `categories` ids. The `id` is also the project's link: `/#/projects/my-game`.
 
+**After adding or replacing an image,** make its WebP copies (the site shows these; the JSON keeps naming the PNG). Needs Python with Pillow (`pip install Pillow`):
+
+```sh
+python tools/images/build.py   # writes shot.webp (≤1920 px) and shot.thumb.webp (240 px) next to each image
+```
+
+Commit the `.webp` files with the images. `node tools/check-data.mjs` fails if a copy is missing.
+
 **Add an icon:** paste a `<symbol id="...">` with its own `viewBox` into `assets/icons.svg`, then use that id as `"icon"` in the data.
 
 **Check before pushing:**
 
 ```sh
-node tools/check-data.mjs   # shape, unique ids, categories, icons, every image/CV path exists
+node tools/check-data.mjs   # shape, unique ids, categories, icons, every image (and its WebP copies) and the CV exist
 node --test                 # unit tests (tests/*.test.mjs)
 ```
 
@@ -63,8 +71,8 @@ js/core/                no UI: dom builder, content loading, router, theme state
 js/lib/random.js        seeded PRNG and noise (shared with the brush generator)
 js/components/          reusable UI: dialog, gallery, tabs, buttons, hanko logo, theme toggle, ...
 js/sections/            one renderer per page section: render(data) -> Element
-js/features/            projectViewer: opens a project dialog for #/projects/<id>
-css/main.css            imports, in order: tokens -> base -> components -> sections
+js/features/            projectViewer: opens a project dialog for #/projects/<id>; cvViewer: shows the CV (PDF.js, CDN) for #/cv with a download button
+css/main.css            imports, in order: tokens -> base -> components -> features -> sections
 css/tokens/             colours, fonts, spacing (theme.css); brush mask URLs (brush.css)
 tools/brush/            brush-stroke generator
 tools/check-data.mjs    content validator
@@ -76,6 +84,17 @@ Conventions:
 - Every UI piece has a JS file and a CSS file with the same name (`components/gallery.js` ↔ `css/components/gallery.css`).
 - Data text is always set with `textContent` (`el()` in `js/core/dom.js`), never as HTML.
 - A new page section needs a renderer in `js/sections/`, an entry in `SECTION_RENDERERS` in `js/main.js` and in `KNOWN_SECTIONS` in `tools/check-data.mjs`, and a `sections` entry in `data/site.json`. A test fails if the two lists disagree.
+
+## Responsive rules
+
+The site follows WCAG 2.2 AA for mobile (no sideways scrolling down to 320 px wide, touch targets of at least 44 px on touch screens) and Chrome's "adapt to the form factor" guidance. `tests/css-mobile.test.mjs` fails on a break of the first four rules:
+
+- **Components** size themselves with container queries (`@container`). `.ink-panel`, `.timeline`, `.gallery` and `.site-header` are containers.
+- **Viewport media queries** are only for page layout (header, hero, dialog), and only at `30em`, `48em` or `56em`.
+- **Hover effects** go inside `@media (hover: hover)`, so a tap never leaves them stuck. Keep the matching `:focus-visible` rule outside it.
+- **Heights** use `svh`, `lvh` or `dvh`, never `vh`, because mobile toolbars change the viewport height.
+- **Controls** are at least `var(--target-min)` tall: 24 px with a mouse, 44 px on touch.
+- **Edges:** the page is drawn under notches (`viewport-fit=cover`). Edge padding uses `--page-pad-left` / `--page-pad-right` and `env(safe-area-inset-*)`.
 
 ## Brush strokes
 

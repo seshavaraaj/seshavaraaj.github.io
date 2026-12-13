@@ -21,7 +21,7 @@
 main {
     max-width: var(--page-max);
     margin: 0 auto;
-    padding: 0 var(--page-pad);
+    padding: 0 var(--page-pad-right) 0 var(--page-pad-left);
 }
 
 section {

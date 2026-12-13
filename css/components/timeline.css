@@ -4,6 +4,7 @@
 
 /* Vertical brush line with ink drops: a hand-painted timeline */
 .timeline {
+    container-type: inline-size;
     position: relative;
     list-style: none;
     margin: 0;
@@ -72,7 +73,8 @@
     line-height: 1.7;
 }
 
-@media (max-width: 760px) {
+/* Narrow timeline: a long date may wrap */
+@container (width < 22rem) {
     .timeline__time {
         white-space: normal;
     }

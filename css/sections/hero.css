@@ -8,7 +8,7 @@
     align-items: center;
     gap: var(--spacing-lg);
     margin-top: clamp(16px, 4vw, 48px);
-    min-height: min(66vh, 640px);
+    min-height: min(66svh, 640px);
 }
 
 .hero__kicker {
@@ -31,6 +31,7 @@
 
 .hero__name {
     font-size: var(--font-size-hero);
+    font-weight: 900;
     line-height: 1.05;
     margin-bottom: var(--spacing-sm);
 }
@@ -51,8 +52,25 @@
 .hero__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-md) var(--spacing-lg);
     margin-top: var(--spacing-lg);
+}
+
+/* Icon in front of a hero button's label: red on the ink stroke, label colour once the red stroke covers it */
+.hero__actions .btn .icon {
+    color: var(--accent);
+    transition: color 0.3s ease;
+}
+
+.hero__actions .btn:focus-visible .icon,
+.hero__actions .btn:active .icon {
+    color: currentColor;
+}
+
+@media (hover: hover) {
+    .hero__actions .btn:hover .icon {
+        color: currentColor;
+    }
 }
 
 .hero__art {
@@ -99,7 +117,7 @@
     animation: inkFadeIn 1.2s ease 1.6s both;
 }
 
-@media (max-width: 860px) {
+@media (width < 56em) {
     .hero {
         grid-template-columns: 1fr;
         min-height: 0;
@@ -114,5 +132,12 @@
 
     .hero__vertical {
         right: -12%;
+    }
+}
+
+/* Landscape phones: no tall hero, the content starts at once */
+@media (orientation: landscape) and (max-height: 30em) {
+    .hero {
+        min-height: 0;
     }
 }

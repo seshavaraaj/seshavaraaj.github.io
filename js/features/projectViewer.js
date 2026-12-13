@@ -17,8 +17,9 @@ export function startProjectViewer(projectsData) {
     const dialog = createDialog({ onRequestClose: () => leaveRoute(enteredFromPage) });
 
     watchRoute(route => {
-        const project = route?.name === 'project' ? findProject(projectsData, route.id) : null;
-        if (route && !project) {
+        const isProjectRoute = route?.name === 'project';
+        const project = isProjectRoute ? findProject(projectsData, route.id) : null;
+        if (isProjectRoute && !project) {
             // Unknown or stale link: drop it quietly
             leaveRoute(false);
             return;

@@ -8,6 +8,8 @@
     position: relative;
     isolation: isolate;
     padding: clamp(24px, 4vw, 48px);
+    /* Section contents lay themselves out by the panel's width (@container) */
+    container-type: inline-size;
 }
 
 .ink-panel::before {

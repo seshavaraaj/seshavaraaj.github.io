@@ -6,7 +6,7 @@ import { el } from './core/dom.js';
 import { loadContent } from './core/content.js';
 import { ThemeManager } from './core/theme.js';
 import { injectInkDefs } from './components/inkDefs.js';
-import { revealOnScroll } from './components/reveal.js';
+import { revealOnScroll, revealOnSectionLinks } from './components/reveal.js';
 import { renderHeader } from './sections/header.js';
 import { renderHero } from './sections/hero.js';
 import { renderProjects } from './sections/projects.js';
@@ -15,6 +15,8 @@ import { renderSkills } from './sections/skills.js';
 import { renderContact } from './sections/contact.js';
 import { renderFooter } from './sections/footer.js';
 import { startProjectViewer } from './features/projectViewer.js';
+import { startCvViewer } from './features/cvViewer.js';
+import { isSectionHash } from './core/router.js';
 
 /** Section id in data/site.json -> renderer. Add a section: write a renderer, list it here and in site.json. */
 const SECTION_RENDERERS = {
@@ -25,6 +27,8 @@ const SECTION_RENDERERS = {
 };
 
 async function start() {
+    // Reload opens at the top too, not where the page was last scrolled
+    window.history.scrollRestoration = 'manual';
     injectInkDefs();
     const theme = new ThemeManager();
     const main = document.getElementById('main');
@@ -49,17 +53,23 @@ async function start() {
     main.replaceChildren(renderHero(site), ...sections);
     main.after(renderFooter(site));
 
-    revealOnScroll(main.querySelectorAll('.ink-panel'));
+    revealOnScroll(main.querySelectorAll('.ink-panel'), { inner: true });
     revealOnScroll(main.querySelectorAll('.project-card'), { stagger: true });
+    revealOnSectionLinks();
     startProjectViewer(content.projects);
-    jumpToInitialAnchor();
+    startCvViewer(site);
+    startAtTop();
 }
 
-/** Content arrives after load, so the browser's own jump to #section missed it. */
-function jumpToInitialAnchor() {
-    const { hash } = window.location;
-    if (!/^#[\w-]+$/.test(hash)) return;
-    document.getElementById(hash.slice(1))?.scrollIntoView();
+/**
+ * Every load opens on the hero with the nav in view: a leftover section anchor
+ * (#projects after clicking a nav link) is dropped instead of jumped to.
+ * Project routes (#/projects/<id>) are left for the viewer.
+ */
+function startAtTop() {
+    const { hash, pathname, search } = window.location;
+    if (isSectionHash(hash)) window.history.replaceState(null, '', pathname + search);
+    window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 start();

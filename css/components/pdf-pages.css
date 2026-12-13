@@ -1,0 +1,166 @@
+/* ========================================
+   PDF pages: each page a sheet of paper laid on the dialog, with a
+   transparent text layer (select, copy, find) and the PDF's links on top.
+   Markup: js/components/pdfPages.js
+   ======================================== */
+
+.pdf-pages {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+    padding: 6px 0 14px;
+}
+
+/* Loading: the spinning enso from the gallery, with the message under it */
+.pdf-pages__status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin: 0;
+    padding: var(--spacing-xl) 0;
+    color: var(--ink-muted);
+    text-align: center;
+}
+
+.pdf-pages.is-loading .pdf-pages__status::before {
+    content: "";
+    width: 54px;
+    height: 54px;
+    background: var(--ink);
+    -webkit-mask: var(--brush-enso) center / 100% 100% no-repeat;
+    mask: var(--brush-enso) center / 100% 100% no-repeat;
+    animation: inkSpin 1s linear infinite;
+}
+
+.pdf-pages.is-error .pdf-pages__status {
+    color: var(--ink-soft);
+}
+
+/* The page itself stays white in both themes: it is the printed CV */
+.pdf-pages__page {
+    --scale-round-x: 1px;
+    --scale-round-y: 1px;
+    --total-scale-factor: 1;
+    position: relative;
+    width: 100%;
+    background: #fff;
+    border-radius: 2px;
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.12),
+        0 18px 36px -18px rgba(0, 0, 0, 0.45);
+    animation: pdfPageIn 0.5s var(--ease-brush) both;
+}
+
+.pdf-pages__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+}
+
+@keyframes pdfPageIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+/* Links in the PDF: invisible hit areas, a faint red wash on hover and focus */
+.pdf-pages__links {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.pdf-pages__link {
+    position: absolute;
+    pointer-events: auto;
+    border-radius: 2px;
+    transition: background-color 0.2s ease;
+}
+
+.pdf-pages__link:focus-visible,
+.pdf-pages__link:active {
+    background: rgba(184, 50, 42, 0.14);
+}
+
+@media (hover: hover) {
+    .pdf-pages__link:hover {
+        background: rgba(184, 50, 42, 0.14);
+    }
+}
+
+.pdf-pages__link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+/* Text layer: the rules PDF.js needs from its own pdf_viewer.css (v6), cut down.
+   Spans are transparent and sit exactly over the drawn text. */
+.pdf-pages__text {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: clip;
+    line-height: 1;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-align: initial;
+    text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    forced-color-adjust: none;
+    transform-origin: 0 0;
+    color-scheme: only light;
+    --min-font-size: 1;
+    --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+    --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+
+.pdf-pages__text :is(span, br) {
+    position: absolute;
+    color: transparent;
+    white-space: pre;
+    cursor: text;
+    transform-origin: 0% 0%;
+    user-select: text;
+}
+
+.pdf-pages__text > :not(.markedContent),
+.pdf-pages__text .markedContent span:not(.markedContent) {
+    z-index: 1;
+    --font-height: 0;
+    font-size: calc(var(--text-scale-factor) * var(--font-height));
+    --scale-x: 1;
+    --rotate: 0deg;
+    transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.pdf-pages__text .markedContent {
+    display: contents;
+}
+
+.pdf-pages__text span[role="img"] {
+    user-select: none;
+    cursor: default;
+}
+
+.pdf-pages__text ::selection {
+    background: rgba(184, 50, 42, 0.28);
+    color: transparent;
+}
+
+.pdf-pages__text br::selection {
+    background: transparent;
+}
+
+.pdf-pages__text .endOfContent {
+    display: block;
+    position: absolute;
+    inset: 100% 0 0;
+    z-index: 0;
+    cursor: default;
+    user-select: none;
+}
