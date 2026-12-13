@@ -46,6 +46,8 @@
     color: var(--ink-soft);
     text-decoration: none;
     font-weight: 600;
+    /* The brush stroke shows the press (:active), so no grey tap box */
+    -webkit-tap-highlight-color: transparent;
     transition: color 0.25s ease;
 }
 
@@ -59,10 +61,21 @@
     bottom: 0;
     height: 10px;
     background: var(--accent);
-    -webkit-mask: var(--brush-swash-short) center / 100% 100% no-repeat;
-    mask: var(--brush-swash-short) center / 100% 100% no-repeat;
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path 0.45s var(--ease-brush);
+    /* The sweep is a top mask layer, half solid and half clear, twice the box wide;
+       it slides left so the solid half crosses the box, and only where it overlaps
+       the brush shape shows. It slides rather than grows from 0: Chromium skips a
+       zero-size mask layer, which would leave the stroke showing at rest.
+       Not a clip-path transition: Chromium runs those on the compositor and can
+       flash a stale half-drawn frame when one ends. */
+    -webkit-mask:
+        linear-gradient(90deg, #000 50%, transparent 0) 100% 0 / 200% 100% no-repeat,
+        var(--brush-swash-short) center / 100% 100% no-repeat;
+    -webkit-mask-composite: source-in;
+    mask:
+        linear-gradient(90deg, #000 50%, transparent 0) 100% 0 / 200% 100% no-repeat,
+        var(--brush-swash-short) center / 100% 100% no-repeat;
+    mask-composite: intersect;
+    transition: -webkit-mask-position 0.45s var(--ease-brush), mask-position 0.45s var(--ease-brush);
 }
 
 .site-nav__link:focus-visible {
@@ -70,7 +83,8 @@
 }
 
 .site-nav__link:focus-visible::after {
-    clip-path: inset(0 0 0 0);
+    -webkit-mask-position: 0 0, center;
+    mask-position: 0 0, center;
 }
 
 @media (hover: hover) {
@@ -79,8 +93,19 @@
     }
 
     .site-nav__link:hover::after {
-        clip-path: inset(0 0 0 0);
+        -webkit-mask-position: 0 0, center;
+        mask-position: 0 0, center;
     }
+}
+
+/* Touch has no hover: the stroke sweeps in while the finger is down */
+.site-nav__link:active {
+    color: var(--ink);
+}
+
+.site-nav__link:active::after {
+    -webkit-mask-position: 0 0, center;
+    mask-position: 0 0, center;
 }
 
 @media (width < 48em) {
@@ -106,17 +131,18 @@
     }
 }
 
-/* Very narrow header: labels only, packed so all links share one row */
+/* Very narrow header: icon above label (tab-bar style), so links still read as
+   tappable; each item is only as wide as its label, so all share one row */
 @container site-header (width < 25rem) {
     .site-nav__list {
         column-gap: 0;
     }
 
     .site-nav__link {
-        padding-inline: 2px;
-    }
-
-    .site-nav__link svg {
-        display: none;
+        flex-direction: column;
+        gap: 2px;
+        padding: 4px 2px 8px;
+        font-size: 0.8rem;
+        line-height: 1.1;
     }
 }

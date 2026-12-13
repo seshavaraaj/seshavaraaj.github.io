@@ -113,10 +113,14 @@
     border: 0;
     background: none;
     cursor: pointer;
-    font-size: 1.9rem;
-    line-height: 1;
     color: var(--ink-muted);
     transition: color 0.2s ease, transform 0.3s var(--ease-brush);
+}
+
+/* SVG, not a text glyph: a font's × sits off its line box centre, so it
+   orbited the pivot when the button rotated */
+.dialog__close svg {
+    display: block;
 }
 
 .dialog__close:focus-visible {

@@ -1,5 +1,6 @@
 import { config } from '../config.js';
 import { el } from '../core/dom.js';
+import { icon } from '../core/icons.js';
 
 /** Each dialog gets its own title id, so aria-labelledby stays unique. */
 let dialogCount = 0;
@@ -29,10 +30,9 @@ export function createDialog({ onRequestClose, className } = {}) {
             title,
             el('button', {
                 className: 'dialog__close',
-                text: '×',
                 attrs: { type: 'button', 'aria-label': 'Close' },
                 on: { click: requestClose }
-            })
+            }, icon('close', { size: 24 }))
         ),
         body,
         footer

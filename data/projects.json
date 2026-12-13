@@ -19,7 +19,7 @@
       "category": "games",
       "title": "Fuse Gambit",
       "description": "A high-tension, turn-based party strategy game where players weaponize ability cards, outsmart rivals, and hot-potato a ticking bomb until only one survives. Fast rounds, big mind-games, endless chaos.",
-      "link": "https://hektphanthom.itch.io/fuse-gambit/download/siMxi0tPe6RfheC_tC_siQOgZhcZtyXfIv2WPl0t",
+      "link": "",
       "thumbnail": "data/Images/fuse-gambit/thumbnail/thumbnail_01.png",
       "images": [
         "data/Images/fuse-gambit/screenshots/screenshots_01.png",
@@ -87,7 +87,7 @@
       "category": "games",
       "title": "Marshmallow Jump",
       "description": "A fast-paced 3D arcade platformer where players leap across floating platforms, race against a countdown, and collect stars for score. Built to emphasize responsive movement, readable UI feedback, and replay-focused level flow.",
-      "link": "https://hektphanthom.itch.io/marshmallow-jump",
+      "link": "",
       "thumbnail": "data/Images/marshmallow-jump/thumbnail/thumbnail_01.png",
       "images": [
         "data/Images/marshmallow-jump/screenshots/screenshots_01.png",
@@ -119,8 +119,8 @@
       "category": "systems",
       "title": "Console Engine",
       "description": "An experimental C/C++ game engine that renders in real time to the terminal using ASCII and Unicode characters. Built solo around a lightweight, modular game loop with input handling.",
-      "link": "",
-      "thumbnail": "",
+      "link": "https://github.com/seshavaraaj/HEKTConsoleEngine",
+      "thumbnail": "data/Images/console-engine/thumbnail/thumbnail_01.png",
       "images": []
     }
   ]

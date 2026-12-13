@@ -52,7 +52,15 @@ function show(dialog, project) {
         project.link && el('a', {
             className: 'btn',
             attrs: { href: project.link, target: '_blank', rel: 'noopener' }
-        }, icon('itch', { size: 16 }), 'Visit on Itch.io')
+        }, ...linkContent(project.link))
     );
     dialog.open();
+}
+
+/** Icon and label for a project's external link, by the site it points to. */
+function linkContent(href) {
+    const host = new URL(href, location.href).hostname;
+    return host === 'github.com' || host.endsWith('.github.com')
+        ? [icon('github', { size: 16 }), 'View on GitHub']
+        : [icon('itch', { size: 16 }), 'Visit on Itch.io'];
 }

@@ -10,7 +10,7 @@ export function renderSkills(section, { groups }) {
                 el('h3', { className: 'skills__heading', text: group.title }),
                 el('ul', { className: 'skills__list' }, group.items.map(item =>
                     el('li', { className: 'chip' },
-                        item.icon && icon(item.icon, { className: 'chip__icon' }),
+                        item.icon && icon(item.icon, { className: `chip__icon chip__icon--${item.icon}` }),
                         el('span', { text: item.label })
                     )
                 ))

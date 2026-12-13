@@ -10,12 +10,12 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 25px 6px 20px;
+    padding: 10px 28px 10px 22px;
     color: var(--ink);
     line-height: 1.4;
 }
 
-/* Monochrome icon in soft ink, left of the label */
+/* Icon left of the label, in soft ink unless it has a brand colour below */
 .chip__icon {
     flex: none;
     width: 1.05em;
@@ -24,6 +24,24 @@
     opacity: 0.85;
 }
 
+/* Brand colours (Unity and Unreal logos are black by brand, so they keep the ink) */
+.chip__icon--godot,
+.chip__icon--gdscript { color: #478cbf; opacity: 1; }
+.chip__icon--cpp { color: #00599c; opacity: 1; }
+.chip__icon--csharp { color: #68217a; opacity: 1; }
+.chip__icon--visual-studio { color: #5c2d91; opacity: 1; }
+.chip__icon--vscode { color: #007acc; opacity: 1; }
+.chip__icon--git { color: #f05032; opacity: 1; }
+.chip__icon--layout { color: var(--accent); opacity: 1; }
+
+/* Lighter tints that hold up on night paper */
+[data-theme="dark"] .chip__icon--godot,
+[data-theme="dark"] .chip__icon--gdscript { color: #6fa8dc; }
+[data-theme="dark"] .chip__icon--cpp { color: #659ad2; }
+[data-theme="dark"] .chip__icon--csharp { color: #b07cc6; }
+[data-theme="dark"] .chip__icon--visual-studio { color: #a47bd8; }
+[data-theme="dark"] .chip__icon--vscode { color: #3fa9f5; }
+
 .chip::before {
     content: "";
     position: absolute;
@@ -31,9 +49,9 @@
     inset: 0;
     z-index: -1;
     background: var(--ink-faint);
-    /* Piece proportions as in button.css, for a ~36px chip */
-    --broad-head: 1.5em;
-    --broad-tail: 1.35em;
+    /* Piece proportions as in button.css, for a ~42px chip */
+    --broad-head: 1.75em;
+    --broad-tail: 1.6em;
     -webkit-mask:
         var(--brush-broad-head) 0 50% / var(--broad-head) 100% no-repeat,
         var(--brush-broad-tail) 100% 50% / var(--broad-tail) 100% no-repeat,
